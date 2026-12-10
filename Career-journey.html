@@ -83,6 +83,58 @@
   .add-btn{font:inherit;font-size:14px;font-weight:600;border:1.5px dashed var(--line-strong);background:var(--panel);color:var(--accent);padding:12px 20px;border-radius:10px;cursor:pointer;width:100%}
   .add-btn:hover{border-color:var(--accent);background:var(--accent-soft)}
 
+  /* Skills used per job */
+  .skills .sksum{margin:12px 0 0;font-size:12.5px;color:#2a3140;background:var(--accent-soft);border-radius:8px;padding:8px 11px}
+  .skg{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:11px 12px 12px;background:#fcfcfd}
+  .skg.hard{border-left:3px solid var(--accent)}
+  .skg.soft{border-left:3px solid #2f8f7e}
+  .skg-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px}
+  .skg-title{font-family:var(--serif);font-weight:600;font-size:15px}
+  .skg-scale{font-size:11.5px;color:var(--muted)}
+  .skg-def{margin:3px 0 8px;font-size:12.5px;color:#4a515e;line-height:1.5}
+  details.skex{margin:0 0 8px}
+  details.skex>summary{cursor:pointer;font-size:12.5px;color:var(--accent);font-weight:600;list-style:none;padding:2px 0}
+  details.skex>summary::-webkit-details-marker{display:none}
+  details.skex>summary::before{content:"›";display:inline-block;margin-right:6px;transition:transform .15s}
+  details.skex[open]>summary::before{transform:rotate(90deg)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .chip-ex{font:inherit;font-size:12px;border:1px solid var(--line-strong);background:#fff;color:#2a3140;border-radius:999px;padding:4px 10px;cursor:pointer}
+  .chip-ex:hover{border-color:var(--accent);color:var(--accent)}
+  .chip-ex.added{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+  .chip-ex.added::before{content:"✓ "}
+  .skr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:8px}
+  .skr input.skn{flex:1 1 220px;min-width:0;font:inherit;font-size:13.5px;padding:8px 10px;border:1px solid var(--line-strong);border-radius:8px;background:#fff}
+  .skr input.skn:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+  .skrate{flex:none}
+  .sc10{display:inline-flex;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden}
+  .sc10 button{font:inherit;font-size:12px;font-weight:600;width:27px;height:32px;border:none;border-left:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer;font-variant-numeric:tabular-nums;padding:0}
+  .sc10 button:first-child{border-left:none}
+  .sc10 button:hover{background:#f3f4f7}
+  .sc10 button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  .sc10 button.on{background:var(--accent);color:#fff}
+  .skg.soft .sc10 button.on{background:#2f8f7e}
+  .addsk{font:inherit;font-size:12.5px;font-weight:600;color:var(--accent);background:none;border:1px dashed var(--line-strong);border-radius:8px;padding:6px 12px;cursor:pointer}
+  .addsk:hover{border-color:var(--accent);background:var(--accent-soft)}
+  @media(max-width:560px){.skrate{flex:1 1 100%}.sc10{display:flex;width:100%}.sc10 button{flex:1;width:auto}.skr .icon-btn{margin-left:auto}}
+
+  /* Skills overview */
+  .ovfilter{display:inline-flex;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden;margin:0 0 12px}
+  .ovfilter button{font:inherit;font-size:12.5px;padding:6px 13px;border:none;border-left:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}
+  .ovfilter button:first-child{border-left:none}
+  .ovfilter button.on{background:var(--accent);color:#fff}
+  .ovwrap{overflow-x:auto}
+  table.ov{width:100%;border-collapse:collapse;font-size:13px;min-width:480px}
+  table.ov th{text-align:left;font-size:11.5px;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+  table.ov td{padding:8px 10px;border-top:1px solid #eef0f2;vertical-align:middle}
+  table.ov td.nm{font-weight:600}
+  .tpill{font-size:10.5px;font-weight:600;border-radius:999px;padding:2px 8px;white-space:nowrap}
+  .tpill.hard{background:var(--accent-soft);color:var(--accent)}
+  .tpill.soft{background:#e3f2ef;color:#2f8f7e}
+  .ovm{display:inline-block;width:80px;height:6px;border-radius:3px;background:#eceef2;overflow:hidden;vertical-align:middle;margin-left:8px}
+  .ovm i{display:block;height:100%;background:var(--accent)}
+  .ovn{font-weight:700;font-variant-numeric:tabular-nums}
+  .ov-empty{font-size:13px;color:var(--muted);border:1px dashed var(--line);border-radius:8px;padding:14px;text-align:center}
+
   /* Reflection blocks */
   section.block{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-top:22px;padding:18px}
   section.block h2{font-family:var(--serif);font-weight:600;font-size:20px;margin:0 0 3px}
@@ -124,6 +176,13 @@
     #report .qa .q{font-family:var(--sans);font-weight:600;font-size:9pt;color:#39414f;margin:0 0 1px}
     #report .qa .a{white-space:pre-wrap;font-size:10.5pt;margin:0}
     #report .qa .a.empty{color:#9aa1ab;font-style:italic;font-family:var(--sans);font-size:9pt}
+    #report table.skt{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:9pt;margin:3px 0 4px}
+    #report table.skt th,#report table.skt td{border:1px solid #dfe2e8;padding:3px 7px;text-align:left;vertical-align:top}
+    #report table.skt th{background:#f3f5f8;font-weight:600;color:#39414f}
+    #report table.skt td.c{text-align:center;font-weight:700;white-space:nowrap}
+    #report table.skt tr{break-inside:avoid}
+    #report .skavg{font-family:var(--sans);font-size:8.5pt;color:#3d5a8a;font-weight:600;margin:0}
+    #report .rpt-note{font-family:var(--sans);font-size:8.5pt;color:#666;margin:6px 0 0}
     #report .rpt-foot{font-family:var(--sans);font-size:8pt;color:#888;margin-top:24px;border-top:1px solid #d8dce2;padding-top:8px}
   }
 </style>
@@ -156,7 +215,7 @@
       <p><b>Objective:</b> review your career journey and identify patterns; work out what has and hasn't worked for you; understand your success factors and how to use them going forward.</p>
       <p>This exercise prompts you to look back at your career to date, the highs and lows, what you've achieved and what you've learnt. We can learn an enormous amount about who we are from where we have been. Most of us never get to do a thorough stock-take of our working lives, moving reactively from one job to the next without stopping to reflect.</p>
       <p class="quote">This is an in-depth learning process about what has worked for you in the past and what has not, so that you can use the best elements of your past as a foundation for building your future.</p>
-      <p>Record each main job since leaving school or college (you can leave out temporary or vacation jobs) up to your current or last job. Add a card per job, then answer the reflection questions below.</p>
+      <p>Record each main job since leaving school or college (you can leave out temporary or vacation jobs) up to your current or last job. Add a card per job. For each one, note the hard and soft skills you used and rate how much you enjoyed using them. Then answer the reflection questions below.</p>
     </div>
   </details>
 
@@ -177,6 +236,15 @@
 
   <div id="jobs"></div>
   <div class="add-row"><button class="add-btn" id="addBtn">+ Add a job</button></div>
+
+  <section class="block" id="skillsOverview">
+    <h2>Skills across your career</h2>
+    <p class="sub">The hard and soft skills you recorded for each job, brought together. Skills you used in several jobs and enjoyed are strong clues to what could shape your next step.</p>
+    <div class="ovfilter" role="group" aria-label="Show skills of type">
+      <button type="button" data-f="all" class="on">All</button><button type="button" data-f="hard">Hard skills</button><button type="button" data-f="soft">Soft skills</button>
+    </div>
+    <div id="ovBody"></div>
+  </section>
 
   <section class="block">
     <h2>Looking back at your chronology</h2>
@@ -228,7 +296,44 @@ const KEY="careerJourney.v1";
 
 let uid=0;
 const newId=()=>"j"+Date.now().toString(36)+(uid++);
-function emptyJob(){const a={};JOB_FIELDS.forEach(f=>a[f[0]]="");return {id:newId(),name:"",sat:5,answers:a};}
+/* Skills used in each job: hard and soft, each with an enjoyment rating 1-10 */
+const MAX_SK=20;
+const SK_META={
+  hard:{title:"Hard skills",def:"Specific, teachable abilities you can show or test, such as tools, techniques and technical or professional knowledge. For example: data analysis, financial modelling, coding, a foreign language.",ph:"e.g. Financial modelling"},
+  soft:{title:"Soft skills",def:"How you work with people and approach your work: your personal and interpersonal qualities. For example: communication, leadership, teamwork, problem solving.",ph:"e.g. Active listening"}
+};
+const SK_EXAMPLES={
+  hard:["Data analysis","Financial modelling","Budgeting & forecasting","Project management","Excel / spreadsheets","Software or coding","Report writing","A foreign language","Operating equipment","Technical or industry expertise"],
+  soft:["Communication","Active listening","Leadership","Teamwork","Problem solving","Time management","Adaptability","Negotiation & influencing","Empathy","Creativity","Decision-making","Coaching & mentoring"]
+};
+function newSkill(){return {name:"",enj:null};}
+function emptySkills(){return {hard:[newSkill()],soft:[newSkill()]};}
+function cleanSkills(sk){
+  const out={hard:[],soft:[]};
+  ["hard","soft"].forEach(t=>{
+    const arr=(sk&&Array.isArray(sk[t]))?sk[t]:[];
+    arr.slice(0,MAX_SK).forEach(x=>{
+      if(!x||typeof x!=="object")return;
+      out[t].push({name:String(x.name||"").slice(0,120),enj:(Number.isInteger(x.enj)&&x.enj>=1&&x.enj<=10)?x.enj:null});
+    });
+    if(!out[t].length)out[t].push(newSkill());
+  });
+  return out;
+}
+const namedCount=arr=>arr.filter(s=>s.name.trim()).length;
+function avgOf(arr){const r=arr.filter(s=>s.name.trim()&&s.enj);return r.length?r.reduce((a,s)=>a+s.enj,0)/r.length:null;}
+function skillAgg(){
+  const m=new Map();
+  state.jobs.forEach((j,ji)=>["hard","soft"].forEach(t=>j.skills[t].forEach(s=>{
+    const nm=s.name.trim();if(!nm)return;
+    const key=t+"|"+nm.toLowerCase();
+    let e=m.get(key);if(!e){e={type:t,name:nm,jobs:new Set(),sum:0,n:0};m.set(key,e);}
+    e.jobs.add(ji);if(s.enj){e.sum+=s.enj;e.n++;}
+  })));
+  return [...m.values()].map(e=>({type:e.type,name:e.name,jobList:[...e.jobs].sort((a,b)=>a-b),avg:e.n?e.sum/e.n:null}))
+    .sort((a,b)=>((b.avg==null?-1:b.avg)-(a.avg==null?-1:a.avg))||b.jobList.length-a.jobList.length||a.name.localeCompare(b.name));
+}
+function emptyJob(){const a={};JOB_FIELDS.forEach(f=>a[f[0]]="");return {id:newId(),name:"",sat:5,answers:a,skills:emptySkills()};}
 
 function blank(){
   return {person:{name:"",email:""}, jobs:[emptyJob()], reflect:{}, open:{}};
@@ -243,7 +348,7 @@ function load(){
     if(Array.isArray(s.jobs)) st.jobs=s.jobs.map(j=>{
       const a={};JOB_FIELDS.forEach(f=>a[f[0]]=(j.answers&&j.answers[f[0]])||"");
       let sat=(j.sat===undefined||j.sat===null)?5:+j.sat;
-      return {id:j.id||newId(),name:j.name||"",sat,answers:a};
+      return {id:j.id||newId(),name:j.name||"",sat,answers:a,skills:cleanSkills(j.skills)};
     });
     if(st.jobs.length===0) st.jobs=[emptyJob()];
     return st;
@@ -268,6 +373,83 @@ pEmail.oninput=()=>{state.person.email=pEmail.value;save();};
 const jobsEl=document.getElementById("jobs");
 function escHtml(s){return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 function escAttr(s){return escHtml(s).replace(/"/g,"&quot;");}
+
+function skillsBlock(j){
+  const wrap=document.createElement("div");wrap.className="q skills";
+  wrap.innerHTML=`<label>Skills I used in this job<span class="hint">Which hard and soft skills did you use in this role? For each one, rate how much you enjoyed using it, from 1 (not at all) to 10 (loved it). Add as many as you like.</span></label>`;
+  const sum=document.createElement("p");sum.className="sksum";
+  const upd=()=>{
+    const h=j.skills.hard,s=j.skills.soft,f=a=>{const v=avgOf(a);return v==null?"–":v.toFixed(1);};
+    const nh=namedCount(h),ns=namedCount(s);
+    sum.innerHTML=(nh+ns)?`Hard skills: <b>${nh}</b> · average enjoyment <b>${f(h)}</b> &nbsp;|&nbsp; Soft skills: <b>${ns}</b> · average enjoyment <b>${f(s)}</b>`:"No skills recorded for this job yet.";
+    renderOverview();
+  };
+  ["hard","soft"].forEach(t=>wrap.appendChild(skillGroup(j,t,upd)));
+  wrap.appendChild(sum);upd();
+  return wrap;
+}
+function skillGroup(j,type,onChange){
+  const M=SK_META[type],arr=j.skills[type];
+  const g=document.createElement("div");g.className="skg "+type;
+  g.innerHTML=`<div class="skg-head"><span class="skg-title">${M.title}</span><span class="skg-scale">Enjoyment: 1 = not at all · 10 = loved it</span></div><p class="skg-def">${M.def}</p>`;
+  const ex=document.createElement("details");ex.className="skex";ex.open=!namedCount(arr);
+  ex.innerHTML=`<summary>Need ideas? Tap an example to add it</summary>`;
+  const chips=document.createElement("div");chips.className="chips";
+  const chipEls=SK_EXAMPLES[type].map(name=>{const b=document.createElement("button");b.type="button";b.className="chip-ex";b.textContent=name;chips.appendChild(b);return {name,b};});
+  ex.appendChild(chips);g.appendChild(ex);
+  const list=document.createElement("div");list.className="skrows";g.appendChild(list);
+  const addBtn=document.createElement("button");addBtn.type="button";addBtn.className="addsk";addBtn.textContent="+ Add another "+type+" skill";g.appendChild(addBtn);
+  const idxOf=name=>arr.findIndex(s=>s.name.trim().toLowerCase()===name.toLowerCase());
+  const paintChips=()=>chipEls.forEach(c=>{const on=idxOf(c.name)>=0;c.b.classList.toggle("added",on);c.b.setAttribute("aria-pressed",on?"true":"false");});
+  function rowEl(sk){
+    const r=document.createElement("div");r.className="skr";
+    r.innerHTML=`<input class="skn" type="text" maxlength="120" placeholder="${escAttr(M.ph)}" aria-label="${M.title.slice(0,-1)} name" value="${escAttr(sk.name)}"><div class="skrate"><div class="sc10" role="group" aria-label="Enjoyment of this skill, 1 to 10"></div></div><button type="button" class="icon-btn rm" title="Remove this skill" aria-label="Remove this skill">✕</button>`;
+    const grp=r.querySelector(".sc10");
+    const paint=()=>grp.querySelectorAll("button").forEach(b=>{const on=sk.enj===+b.dataset.v;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");});
+    for(let v=1;v<=10;v++){
+      const b=document.createElement("button");b.type="button";b.dataset.v=v;b.textContent=v;
+      b.onclick=()=>{sk.enj=(sk.enj===v)?null:v;paint();save();onChange();};
+      grp.appendChild(b);
+    }
+    paint();
+    r.querySelector("input").addEventListener("input",e=>{sk.name=e.target.value;paintChips();save();onChange();});
+    r.querySelector(".rm").onclick=()=>{arr.splice(arr.indexOf(sk),1);if(!arr.length)arr.push(newSkill());save();draw();onChange();};
+    return r;
+  }
+  function draw(focusLast){
+    list.innerHTML="";arr.forEach(sk=>list.appendChild(rowEl(sk)));
+    addBtn.hidden=arr.length>=MAX_SK;paintChips();
+    if(focusLast){const ins=list.querySelectorAll("input.skn");if(ins.length)ins[ins.length-1].focus();}
+  }
+  addBtn.onclick=()=>{if(arr.length<MAX_SK){arr.push(newSkill());save();draw(true);}};
+  chipEls.forEach(c=>c.b.onclick=()=>{
+    const i=idxOf(c.name);
+    if(i>=0){const ins=list.querySelectorAll("input.skn");if(ins[i])ins[i].focus();return;}
+    const blank=arr.find(s=>!s.name.trim());
+    if(blank)blank.name=c.name;else if(arr.length<MAX_SK)arr.push({name:c.name,enj:null});else return;
+    save();draw();onChange();
+  });
+  draw();
+  return g;
+}
+
+/* skills across all jobs (screen) */
+let ovFilter="all";
+function renderOverview(){
+  const host=document.getElementById("ovBody");if(!host)return;
+  const agg=skillAgg().filter(a=>ovFilter==="all"||a.type===ovFilter);
+  if(!agg.length){host.innerHTML=`<div class="ov-empty">${skillAgg().length?"No skills of this type yet.":"Add skills to your jobs above and they will be brought together here."}</div>`;return;}
+  let h=`<div class="ovwrap"><table class="ov"><thead><tr><th>Skill</th><th>Type</th><th>Used in job(s)</th><th>Average enjoyment</th></tr></thead><tbody>`;
+  agg.forEach(a=>{
+    h+=`<tr><td class="nm">${escHtml(a.name)}</td><td><span class="tpill ${a.type}">${a.type==="hard"?"Hard":"Soft"}</span></td><td>${a.jobList.map(i=>i+1).join(", ")}</td><td>${a.avg==null?"–":`<span class="ovn">${a.avg.toFixed(1)}</span> / 10<span class="ovm"><i style="width:${Math.round(a.avg*10)}%"></i></span>`}</td></tr>`;
+  });
+  host.innerHTML=h+`</tbody></table></div>`;
+}
+document.querySelectorAll(".ovfilter button").forEach(b=>b.onclick=()=>{
+  ovFilter=b.dataset.f;
+  document.querySelectorAll(".ovfilter button").forEach(x=>x.classList.toggle("on",x===b));
+  renderOverview();
+});
 
 function jobCard(j,index){
   const collapsed=!!state.open[j.id];
@@ -303,6 +485,7 @@ function jobCard(j,index){
       <textarea rows="2" placeholder="Your thoughts…">${escHtml(j.answers[k]||"")}</textarea>`;
     wrap.querySelector("textarea").addEventListener("input",e=>{j.answers[k]=e.target.value;save();});
     body.appendChild(wrap);
+    if(k==="negatives")body.appendChild(skillsBlock(j));
   });
 
   head.querySelector(".jname").addEventListener("input",e=>{j.name=e.target.value;save();});
@@ -328,7 +511,7 @@ function addJob(){
 }
 function removeJob(id){
   const j=state.jobs.find(x=>x.id===id);
-  const has=j&&(j.name.trim()||Object.values(j.answers).some(a=>a.trim()));
+  const has=j&&(j.name.trim()||Object.values(j.answers).some(a=>a.trim())||namedCount(j.skills.hard)+namedCount(j.skills.soft)>0);
   if(has&&!confirm("Remove \""+(j.name.trim()||"this job")+"\" and its answers?"))return;
   state.jobs=state.jobs.filter(x=>x.id!==id);delete state.open[id];
   if(state.jobs.length===0)addJob();else{save();renderJobs();}
@@ -383,6 +566,29 @@ document.getElementById("resetBtn").onclick=()=>{
 };
 
 /* report */
+function skillsReport(j){
+  const rows=[];["hard","soft"].forEach(t=>j.skills[t].forEach(s=>{if(s.name.trim())rows.push({t,s});}));
+  let h=`<div class="qa"><p class="q">Skills I used in this job, and how much I enjoyed them (1–10)</p>`;
+  if(!rows.length)return h+`<p class="a empty">Not answered</p></div>`;
+  h+=`<table class="skt"><tr><th style="width:56px">Type</th><th>Skill</th><th style="width:84px">Enjoyment</th></tr>`;
+  rows.forEach(({t,s})=>{h+=`<tr><td>${t==="hard"?"Hard":"Soft"}</td><td>${escHtml(s.name.trim())}</td><td class="c">${s.enj?s.enj+" / 10":"–"}</td></tr>`;});
+  const f=a=>{const v=avgOf(a);return v==null?"–":v.toFixed(1);};
+  return h+`</table><p class="skavg">Average enjoyment: hard skills ${f(j.skills.hard)} · soft skills ${f(j.skills.soft)}</p></div>`;
+}
+function skillsOverviewReport(){
+  const agg=skillAgg();
+  let h=`<h2><span class="n">B.</span> Skills across my career</h2>`;
+  if(!agg.length)return h+`<div class="qa"><p class="a empty">No skills recorded.</p></div>`;
+  [["hard","Hard skills"],["soft","Soft skills"]].forEach(([t,title])=>{
+    const rows=agg.filter(a=>a.type===t);
+    h+=`<h3>${title}</h3>`;
+    if(!rows.length){h+=`<div class="qa"><p class="a empty">None recorded.</p></div>`;return;}
+    h+=`<table class="skt"><tr><th>Skill</th><th style="width:120px">Used in job(s)</th><th style="width:100px">Avg enjoyment</th></tr>`;
+    rows.forEach(a=>{h+=`<tr><td>${escHtml(a.name)}</td><td>${a.jobList.map(i=>i+1).join(", ")}</td><td class="c">${a.avg==null?"–":a.avg.toFixed(1)+" / 10"}</td></tr>`;});
+    h+=`</table>`;
+  });
+  return h+`<p class="rpt-note">Sorted by average enjoyment. Job numbers match the career chronology above.</p>`;
+}
 function buildReport(){
   const r=document.getElementById("report");
   const nm=escHtml((state.person.name||"").trim()),em=escHtml((state.person.email||"").trim());
@@ -392,7 +598,7 @@ function buildReport(){
     <p class="rpt-title">Learning from your career journey</p>
     <p class="rpt-sub">Career journey review · assignment 1.0</p>
     ${(nm||em)?`<p class="rpt-person">${nm||"(name not given)"}${em?` · ${em}`:""}</p>`:""}
-    <div class="rpt-meta"><span>Generated <b>${date}</b></span><span>Jobs recorded <b>${state.jobs.length}</b></span></div>
+    <div class="rpt-meta"><span>Generated <b>${date}</b></span><span>Jobs recorded <b>${state.jobs.length}</b></span><span>Skills recorded <b>${skillAgg().length}</b></span></div>
     <hr>`;
 
   h+=`<h2><span class="n">A.</span> Career chronology</h2>`;
@@ -402,11 +608,14 @@ function buildReport(){
     JOB_FIELDS.forEach(([k,label])=>{
       const a=escHtml((j.answers[k]||"").trim());
       h+=`<div class="qa"><p class="q">${label}</p>`+(a?`<p class="a">${a}</p>`:`<p class="a empty">Not answered</p>`)+`</div>`;
+      if(k==="negatives")h+=skillsReport(j);
     });
     h+=`</div>`;
   });
 
-  h+=`<h2><span class="n">B.</span> Reflection</h2>`;
+  h+=skillsOverviewReport();
+
+  h+=`<h2><span class="n">C.</span> Reflection</h2>`;
   REFLECT.forEach(([k,label],i)=>{
     const a=escHtml((state.reflect[k]||"").trim());
     h+=`<div class="qa"><p class="q">${i+1}. ${escHtml(label)}</p>`+(a?`<p class="a">${a}</p>`:`<p class="a empty">Not answered</p>`)+`</div>`;
