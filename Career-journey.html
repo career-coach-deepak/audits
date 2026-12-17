@@ -55,9 +55,22 @@
   .job{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:14px;overflow:hidden}
   .job-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);background:linear-gradient(to bottom,#fff,#fbfbfc)}
   .job-head .idx{font-family:var(--serif);font-size:18px;font-weight:600;color:var(--accent);width:22px;text-align:center;flex:none}
-  .job-head input.jname{flex:1;font:inherit;font-weight:600;font-size:15px;padding:7px 10px;border:1px solid transparent;border-radius:7px;background:transparent}
-  .job-head input.jname:hover{border-color:var(--line)}
-  .job-head input.jname:focus{border-color:var(--accent);background:#fff;outline:none}
+  .job-head .jlabel{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;cursor:pointer;padding:2px 4px}
+  .jlabel .jl1{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .jlabel .jl1.empty{color:var(--muted);font-weight:500}
+  .jlabel .jl2{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .jlabel .jl3{font-size:11.5px;color:#a15c00;font-weight:600}
+  .jd{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;padding:12px 0 14px;border-bottom:1px solid #eef0f2}
+  @media(max-width:640px){.jd{grid-template-columns:1fr}}
+  .jd .l{display:block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+  .jd input[type=text]{width:100%;font:inherit;font-size:14px;padding:9px 12px;border:1px solid var(--line-strong);border-radius:8px;background:#fff}
+  .jd input[type=text]:focus,.jd select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+  .jd .mp{display:flex;gap:8px}
+  .jd select{font:inherit;font-size:14px;padding:9px 10px;border:1px solid var(--line-strong);border-radius:8px;background:#fff;flex:1;min-width:0}
+  .jd select:disabled{background:#f4f5f7;color:#a6adb8}
+  .jd .cur{display:flex;align-items:center;gap:7px;font-size:12.5px;color:#4a515e;margin-top:7px;cursor:pointer}
+  .jd .warn{grid-column:1/-1;margin:0;font-size:12.5px;color:#b4433c}
+  .jd .legacy{grid-column:1/-1;margin:0;background:var(--accent-soft);border-radius:8px;padding:8px 11px;font-size:12.5px;color:#2a3140;line-height:1.45}
   .job-head .tools{display:flex;gap:5px;flex:none}
   .icon-btn{border:1px solid var(--line);background:#fff;border-radius:7px;height:30px;min-width:30px;padding:0 8px;cursor:pointer;color:var(--muted);font-size:13px;line-height:1;display:inline-flex;align-items:center;justify-content:center;gap:5px}
   .icon-btn:hover{border-color:#9aa2ae;color:var(--ink)}
@@ -171,6 +184,8 @@
     #report h3{font-family:var(--sans);font-size:11pt;margin:16px 0 2px;break-after:avoid}
     #report .job-blk{break-inside:avoid-page;margin-bottom:16px;border:1px solid #dfe2e8;border-radius:6px;padding:10px 12px}
     #report .job-blk .jt{font-family:var(--sans);font-weight:700;font-size:11pt;margin:0 0 2px}
+    #report .job-blk .jmeta{font-family:var(--sans);font-size:9pt;color:#39414f;margin:0 0 8px}
+    #report .job-blk .jmeta b{color:#15171c}
     #report .job-blk .sat-line{font-family:var(--sans);font-size:9pt;color:#3d5a8a;font-weight:600;margin:0 0 8px}
     #report .qa{break-inside:avoid;margin:7px 0}
     #report .qa .q{font-family:var(--sans);font-weight:600;font-size:9pt;color:#39414f;margin:0 0 1px}
@@ -215,7 +230,7 @@
       <p><b>Objective:</b> review your career journey and identify patterns; work out what has and hasn't worked for you; understand your success factors and how to use them going forward.</p>
       <p>This exercise prompts you to look back at your career to date, the highs and lows, what you've achieved and what you've learnt. We can learn an enormous amount about who we are from where we have been. Most of us never get to do a thorough stock-take of our working lives, moving reactively from one job to the next without stopping to reflect.</p>
       <p class="quote">This is an in-depth learning process about what has worked for you in the past and what has not, so that you can use the best elements of your past as a foundation for building your future.</p>
-      <p>Record each main job since leaving school or college (you can leave out temporary or vacation jobs) up to your current or last job. Add a card per job. For each one, note the hard and soft skills you used and rate how much you enjoyed using them. Then answer the reflection questions below.</p>
+      <p>Record each main job since leaving school or college (you can leave out temporary or vacation jobs) up to your current or last job. Add a card per job and fill in its employer, job title and start and end month and year. For each one, note the hard and soft skills you used and rate how much you enjoyed using them. Then answer the reflection questions below.</p>
     </div>
   </details>
 
@@ -333,7 +348,35 @@ function skillAgg(){
   return [...m.values()].map(e=>({type:e.type,name:e.name,jobList:[...e.jobs].sort((a,b)=>a-b),avg:e.n?e.sum/e.n:null}))
     .sort((a,b)=>((b.avg==null?-1:b.avg)-(a.avg==null?-1:a.avg))||b.jobList.length-a.jobList.length||a.name.localeCompare(b.name));
 }
-function emptyJob(){const a={};JOB_FIELDS.forEach(f=>a[f[0]]="");return {id:newId(),name:"",sat:5,answers:a,skills:emptySkills()};}
+/* Job details: employer, job title and start / end month and year (kept separate) */
+const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const YEAR_MAX=new Date().getFullYear()+1,YEAR_MIN=1950;
+const noDate=()=>({m:0,y:0});
+function cleanDate(d){
+  const m=d&&Number.isInteger(d.m)&&d.m>=1&&d.m<=12?d.m:0;
+  const y=d&&Number.isInteger(d.y)&&d.y>=1900&&d.y<=2100?d.y:0;
+  return {m,y};
+}
+function fmtDate(d){return d.y?((d.m?MONTHS[d.m-1]+" ":"")+d.y):(d.m?MONTHS[d.m-1]+" (year?)":"");}
+function periodText(j){
+  const f=fmtDate(j.from),t=j.current?"Present":fmtDate(j.to);
+  if(!f&&!t)return "";
+  return (f||"…")+" – "+(t||"…");
+}
+function jobMissing(j){
+  const out=[];
+  if(!j.employer.trim())out.push("employer");
+  if(!j.title.trim())out.push("job title");
+  if(!(j.from.m&&j.from.y))out.push("start date");
+  if(!j.current&&!(j.to.m&&j.to.y))out.push("end date");
+  return out;
+}
+function dateOrderProblem(j){
+  if(j.current||!(j.from.m&&j.from.y&&j.to.m&&j.to.y))return false;
+  return (j.to.y*12+j.to.m)<(j.from.y*12+j.from.m);
+}
+function jobLabel(j){return [j.employer.trim(),j.title.trim()].filter(Boolean).join(" – ");}
+function emptyJob(){const a={};JOB_FIELDS.forEach(f=>a[f[0]]="");return {id:newId(),employer:"",title:"",from:noDate(),to:noDate(),current:false,legacy:"",sat:5,answers:a,skills:emptySkills()};}
 
 function blank(){
   return {person:{name:"",email:""}, jobs:[emptyJob()], reflect:{}, open:{}};
@@ -348,7 +391,12 @@ function load(){
     if(Array.isArray(s.jobs)) st.jobs=s.jobs.map(j=>{
       const a={};JOB_FIELDS.forEach(f=>a[f[0]]=(j.answers&&j.answers[f[0]])||"");
       let sat=(j.sat===undefined||j.sat===null)?5:+j.sat;
-      return {id:j.id||newId(),name:j.name||"",sat,answers:a,skills:cleanSkills(j.skills)};
+      /* older saves kept employer, title and dates in one text box (j.name): keep it in Employer so nothing is lost */
+      const hasNew=typeof j.employer==="string"||typeof j.title==="string";
+      const old=String(j.name||"").slice(0,300);
+      const employer=hasNew?String(j.employer||"").slice(0,200):old;
+      return {id:j.id||newId(),employer,title:String(j.title||"").slice(0,200),from:cleanDate(j.from),to:cleanDate(j.to),current:j.current===true,
+        legacy:hasNew?String(j.legacy||"").slice(0,300):old,sat,answers:a,skills:cleanSkills(j.skills)};
     });
     if(st.jobs.length===0) st.jobs=[emptyJob()];
     return st;
@@ -460,7 +508,7 @@ function jobCard(j,index){
   const head=document.createElement("div");
   head.className="job-head";
   head.innerHTML=`<span class="idx">${index+1}</span>
-    <input class="jname" type="text" placeholder="Employer, job title & approx dates (from / to)" value="${escAttr(j.name)}">
+    <div class="jlabel" title="Expand / collapse"><span class="jl1"></span><span class="jl2"></span><span class="jl3"></span></div>
     <div class="tools">
       <button class="icon-btn toggle" title="Expand / collapse"><span class="caret">▾</span></button>
       <button class="icon-btn rm" title="Remove this job">✕</button>
@@ -468,6 +516,40 @@ function jobCard(j,index){
 
   const body=document.createElement("div");
   body.className="job-body";
+
+  // job details: employer, job title, start and end (month + year)
+  const det=document.createElement("div");det.className="jd";
+  const yearOpts=(sel)=>{let o=`<option value="0">Year</option>`;const ys=new Set();for(let y=YEAR_MAX;y>=YEAR_MIN;y--)ys.add(y);if(sel&&!ys.has(sel))ys.add(sel);
+    [...ys].sort((a,b)=>b-a).forEach(y=>{o+=`<option value="${y}"${y===sel?" selected":""}>${y}</option>`;});return o;};
+  const monthOpts=(sel)=>{let o=`<option value="0">Month</option>`;MONTHS.forEach((m,i)=>{o+=`<option value="${i+1}"${i+1===sel?" selected":""}>${m}</option>`;});return o;};
+  const dateField=(key,label)=>`<div><span class="l" id="${j.id}-${key}-l">${label}</span>
+      <div class="mp" role="group" aria-labelledby="${j.id}-${key}-l"><select data-d="${key}" data-p="m" aria-label="${label}, month">${monthOpts(j[key].m)}</select><select data-d="${key}" data-p="y" aria-label="${label}, year">${yearOpts(j[key].y)}</select></div>`;
+  det.innerHTML=`<p class="legacy" hidden></p>
+    <div><label class="l" for="${j.id}-emp">Employer</label><input type="text" class="jemp" id="${j.id}-emp" maxlength="200" placeholder="e.g. Acme Ltd" value="${escAttr(j.employer)}" autocomplete="off"></div>
+    <div><label class="l" for="${j.id}-title">Job title</label><input type="text" class="jtitle" id="${j.id}-title" maxlength="200" placeholder="e.g. Senior Analyst" value="${escAttr(j.title)}" autocomplete="off"></div>
+    ${dateField("from","Start date (month and year)")}</div>
+    ${dateField("to","End date (month and year)")}
+      <label class="cur"><input type="checkbox" class="jcur"${j.current?" checked":""}> I still work here (present)</label></div>
+    <p class="warn" hidden>The end date is before the start date. Please check the dates.</p>`;
+  const refreshHead=()=>{
+    const l1=head.querySelector(".jl1"),l2=head.querySelector(".jl2"),l3=head.querySelector(".jl3");
+    const lab=j.employer.trim();
+    l1.textContent=lab||"New job: add the employer below";l1.classList.toggle("empty",!lab);
+    l2.textContent=[j.title.trim(),periodText(j)].filter(Boolean).join(" · ");
+    const miss=jobMissing(j);
+    l3.textContent=miss.length&&(lab||j.title.trim()||periodText(j))?"Still to add: "+miss.join(", "):"";
+    det.querySelector(".warn").hidden=!dateOrderProblem(j);
+    const lg=det.querySelector(".legacy");
+    if(j.legacy&&miss.length){lg.hidden=false;lg.textContent="This job was saved earlier as one line: “"+j.legacy+"”. Please split it into the employer, job title and dates below.";}
+    else lg.hidden=true;
+    det.querySelector('select[data-d="to"][data-p="m"]').disabled=j.current;
+    det.querySelector('select[data-d="to"][data-p="y"]').disabled=j.current;
+  };
+  det.querySelector(".jemp").addEventListener("input",e=>{j.employer=e.target.value;save();refreshHead();});
+  det.querySelector(".jtitle").addEventListener("input",e=>{j.title=e.target.value;save();refreshHead();});
+  det.querySelectorAll("select").forEach(sel=>sel.addEventListener("change",()=>{j[sel.dataset.d][sel.dataset.p]=+sel.value;save();refreshHead();}));
+  det.querySelector(".jcur").addEventListener("change",e=>{j.current=e.target.checked;save();refreshHead();});
+  body.appendChild(det);
 
   // satisfaction
   const satWrap=document.createElement("div");
@@ -488,11 +570,13 @@ function jobCard(j,index){
     if(k==="negatives")body.appendChild(skillsBlock(j));
   });
 
-  head.querySelector(".jname").addEventListener("input",e=>{j.name=e.target.value;save();});
-  head.querySelector(".toggle").addEventListener("click",()=>{
+  const toggleCard=()=>{
     const now=!card.classList.contains("collapsed");
     card.classList.toggle("collapsed",now);state.open[j.id]=now;save();
-  });
+  };
+  head.querySelector(".toggle").addEventListener("click",toggleCard);
+  head.querySelector(".jlabel").addEventListener("click",toggleCard);
+  refreshHead();
   head.querySelector(".rm").addEventListener("click",()=>removeJob(j.id));
 
   card.appendChild(head);card.appendChild(body);
@@ -507,12 +591,12 @@ function renderJobs(){
 function addJob(){
   const j=emptyJob();state.jobs.push(j);save();renderJobs();
   const last=jobsEl.lastElementChild;
-  if(last){last.scrollIntoView({behavior:"smooth",block:"center"});last.querySelector(".jname").focus();}
+  if(last){last.scrollIntoView({behavior:"smooth",block:"center"});last.querySelector(".jemp").focus();}
 }
 function removeJob(id){
   const j=state.jobs.find(x=>x.id===id);
-  const has=j&&(j.name.trim()||Object.values(j.answers).some(a=>a.trim())||namedCount(j.skills.hard)+namedCount(j.skills.soft)>0);
-  if(has&&!confirm("Remove \""+(j.name.trim()||"this job")+"\" and its answers?"))return;
+  const has=j&&(j.employer.trim()||j.title.trim()||periodText(j)||Object.values(j.answers).some(a=>a.trim())||namedCount(j.skills.hard)+namedCount(j.skills.soft)>0);
+  if(has&&!confirm("Remove \""+(jobLabel(j)||"this job")+"\" and its answers?"))return;
   state.jobs=state.jobs.filter(x=>x.id!==id);delete state.open[id];
   if(state.jobs.length===0)addJob();else{save();renderJobs();}
 }
@@ -603,7 +687,9 @@ function buildReport(){
 
   h+=`<h2><span class="n">A.</span> Career chronology</h2>`;
   state.jobs.forEach((j,i)=>{
-    h+=`<div class="job-blk"><p class="jt">${i+1}. ${escHtml(j.name.trim()||"(job not named)")}</p>`+
+    const dash="–";
+    h+=`<div class="job-blk"><p class="jt">${i+1}. ${escHtml(j.employer.trim()||"(employer not entered)")}</p>`+
+       `<p class="jmeta"><b>Job title:</b> ${escHtml(j.title.trim()||dash)} &nbsp;·&nbsp; <b>Period:</b> ${escHtml(periodText(j)||dash)}</p>`+
        `<p class="sat-line">Satisfaction: ${j.sat} / 10</p>`;
     JOB_FIELDS.forEach(([k,label])=>{
       const a=escHtml((j.answers[k]||"").trim());
