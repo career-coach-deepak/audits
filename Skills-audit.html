@@ -189,6 +189,37 @@
   details.cat[open] .cat-name::before{transform:rotate(90deg)}
   .cat-meta{font-size:12px;color:var(--muted)}
   .cat-body{padding:0 15px 6px}
+  .vidbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:linear-gradient(90deg,var(--accent-soft),#fff);border:1px solid #d9d2ee;border-radius:12px;padding:10px 14px;margin:0 0 12px}
+  .vidbar .vt{flex:1;min-width:200px;font-size:13.5px;line-height:1.4;color:#2b2650}.vidbar .vt b{display:block;font-size:14.5px}
+  .vidbtn{font:inherit;font-size:13.5px;font-weight:600;padding:9px 16px;border:none;border-radius:99px;background:var(--accent);color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+  .vidbtn:hover{filter:brightness(1.1)}
+  .vidbtn i{display:inline-block;width:0;height:0;border-left:10px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent}
+  .vmodal{position:fixed;inset:0;z-index:1000;background:rgba(15,17,24,.72);display:flex;align-items:center;justify-content:center;padding:18px}
+  .vmodal[hidden]{display:none}
+  .vbox{background:#14161d;border-radius:14px;max-width:960px;width:100%;max-height:100%;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .vhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;color:#fff;font-size:14px;font-weight:600}
+  .vclose{font:inherit;font-size:20px;line-height:1;background:transparent;border:none;color:#fff;cursor:pointer;padding:4px 10px;border-radius:8px}
+  .vclose:hover{background:rgba(255,255,255,.15)}
+  .vbox video{display:block;width:100%;max-height:68vh;background:#000}
+  .vbox iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+  .vchap{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 14px}
+  .vchap button{font:inherit;font-size:12px;padding:4px 11px;border:1px solid #3a3f4d;border-radius:99px;background:#1e212b;color:#dfe3ec;cursor:pointer}
+  .vchap button:hover{background:#2c3040}
+  .vmsg{padding:22px 18px;color:#e6e8ee;font-size:14px;line-height:1.55}
+  .vmsg a{color:#c9bff0}
+  .catwrap{position:relative}
+  .catwrap>details.cat>summary{padding-right:150px}
+  .catwrap>.na-btn{position:absolute;right:14px;top:11px;z-index:2}
+  .na-toast{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:#fff8e6;border:1px solid #f0dca4;color:#6b4e00;border-radius:10px;padding:10px 14px;font-size:13px;margin:0 0 10px}
+  .na-toast button{font:inherit;font-size:12px;padding:3px 12px;border:1px solid #d9b95a;border-radius:99px;background:#fff;cursor:pointer;color:#6b4e00;font-weight:600}
+  .na-toast[hidden]{display:none}
+  .na-btn{font:inherit;font-size:11.5px;padding:3px 10px;border:1px solid var(--line-strong);border-radius:99px;background:#fff;color:#4a515e;cursor:pointer}
+  .na-btn:hover{background:#f3f4f7;border-color:#9aa1ab}
+  details.cat.off{background:#f6f7f9;border-style:dashed;box-shadow:none}
+  details.cat.off .cat-name{color:#8a909b;text-decoration:line-through;text-decoration-color:#b6bcc6}
+  details.cat.off .cat-name::before{display:none}
+  details.cat.off .na-btn{background:var(--accent-soft);border-color:#c8bfe6;color:var(--accent);font-weight:600}
+  .off-note{padding:2px 15px 14px;font-size:13px;color:#69707d;line-height:1.5}
 
   .skrow{display:grid;grid-template-columns:minmax(0,1fr) auto 46px;gap:8px 18px;align-items:center;padding:10px 0;border-top:1px solid #eef0f2}
   .skrow .sk-name{font-size:14px;font-weight:500;min-width:0}
@@ -229,6 +260,44 @@
   .btn.primary:hover{background:#4b3e86;border-color:#4b3e86}
 
   .tablewrap{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow-x:auto}
+  .top10{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:6px 0 18px}
+  @media(max-width:900px){.top10{grid-template-columns:1fr}}
+  .t10{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 14px 8px;min-width:0}
+  .t10.val{border-top:4px solid var(--energize)}.t10.potl{border-top:4px solid var(--accent)}
+  .t10 h3{margin:0 0 2px;font-size:16px}
+  .t10 .t10sub{margin:0 0 10px;font-size:12.5px;color:var(--muted);line-height:1.45}
+  .t10 ol{list-style:none;margin:0;padding:0}
+  .t10 li{display:grid;grid-template-columns:26px 1fr auto;gap:4px 10px;align-items:center;padding:9px 0;border-top:1px solid #eef0f2}
+  .t10 li:first-child{border-top:none}
+  .t10 .rk{width:24px;height:24px;border-radius:50%;background:#eef0f3;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .t10.val .rk{background:var(--energize-soft);color:var(--energize)}.t10.potl .rk{background:var(--accent-soft);color:var(--accent)}
+  .t10 .sn{font-size:14px;font-weight:600;line-height:1.3}
+  .t10 .sc{font-size:11.5px;color:var(--muted);margin-top:1px}
+  .t10 .sc .cat{display:inline-block;background:#f1f3f6;border-radius:99px;padding:1px 8px;margin-right:6px;color:#4a515e}
+  .t10 .sb{text-align:right;font-size:12px;color:var(--muted);white-space:nowrap}
+  .t10 .sb b{display:block;font-size:17px;color:var(--ink)}
+  .t10 .bar2{grid-column:2/4;height:5px;background:#eceef1;border-radius:9px;overflow:hidden}
+  .t10 .bar2 i{display:block;height:100%;border-radius:9px}
+  .t10.val .bar2 i{background:var(--energize)}.t10.potl .bar2 i{background:var(--accent)}
+  .t10 .empty{font-size:13px;color:var(--muted);padding:10px 0 14px;font-style:italic}
+  .t10note{font-size:12px;color:var(--muted);margin:0 0 8px}
+  .pie-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:2px 0 10px;font-size:13px;color:var(--muted)}
+  .pie-ctl .seg2{display:inline-flex;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden}
+  .pie-ctl .seg2 button{font:inherit;font-size:12.5px;padding:6px 12px;border:none;background:#fff;color:var(--muted);cursor:pointer;border-left:1px solid var(--line)}
+  .pie-ctl .seg2 button:first-child{border-left:none}
+  .pie-ctl .seg2 button.on{background:var(--accent);color:#fff;font-weight:600}
+  .pie-box{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center}
+  .pie-box svg{width:190px;height:190px;flex:none}
+  .pie-box svg circle.sl{transition:opacity .15s}
+  .pie-box svg.hl circle.sl{opacity:.35}.pie-box svg.hl circle.sl.hot{opacity:1}
+  .pie-leg{flex:1;min-width:190px;list-style:none;margin:0;padding:0;font-size:13px}
+  .pie-leg li{display:flex;align-items:center;gap:8px;padding:4px 6px;border-radius:6px}
+  .pie-leg li:hover{background:#f3f4f7}
+  .pie-leg i{width:12px;height:12px;border-radius:3px;flex:none}
+  .pie-leg .ln{flex:1;line-height:1.3}.pie-leg .lv{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.pie-leg .lv small{font-weight:400;color:var(--muted)}
+  .pie-call{margin:10px 0 6px;padding:9px 12px;border-radius:8px;font-size:13px;line-height:1.5}
+  .pie-call.v{background:var(--energize-soft);color:#0b5e4f}.pie-call.p{background:var(--accent-soft);color:#3b3560}
+  .pie-empty{font-size:13px;color:var(--muted);font-style:italic;padding:14px 0;text-align:center;width:100%}
   .ptable{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}
   .ptable th{text-align:left;font-size:11.5px;color:var(--muted);font-weight:600;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
   .ptable td{padding:9px 12px;border-top:1px solid #eef0f2;vertical-align:middle}
@@ -292,6 +361,18 @@
     </div>
   </header>
 
+  <div class="vidbar">
+    <div class="vt"><b>New here? Watch the 2-minute guide</b>A short walkthrough of how to complete this audit, step by step.</div>
+    <button type="button" class="vidbtn" id="vidOpen"><i></i> Watch the guide</button>
+  </div>
+  <div class="vmodal" id="vModal" role="dialog" aria-modal="true" aria-labelledby="vTitle" hidden>
+    <div class="vbox">
+      <div class="vhead"><span id="vTitle">How to complete your Skills Audit</span><button type="button" class="vclose" id="vClose" aria-label="Close video">&times;</button></div>
+      <div id="vStage"></div>
+      <div class="vchap" id="vChap"></div>
+    </div>
+  </div>
+
   <details class="guide">
     <summary>What this exercise is &amp; how to rate</summary>
     <div class="guide-body">
@@ -323,6 +404,7 @@
     <button class="btn" id="expandAll">Expand all</button>
     <button class="btn" id="collapseAll">Collapse all</button>
   </div>
+  <div class="na-toast" id="naToast" role="status" hidden></div>
   <div id="rateList"></div>
 
   <div class="addskill">
@@ -335,9 +417,12 @@
     </div>
   </div>
 
-  <h2 class="sec">2 · Your skills profile</h2>
-  <p class="sec-sub">Averages by category, highest score first. Only skills you have rated count toward each average.</p>
-  <div class="tablewrap"><table class="ptable" id="profile"></table></div>
+  <h2 class="sec">2 · Your top 10 skills</h2>
+  <p class="sec-sub">Generated automatically from your ratings. They update as you rate. Use them as the starting point for sections 3 and 4, where you choose the skills you want to focus on.</p>
+  <div class="top10">
+    <div class="t10 val"><h3>Top 10 most valuable skills</h3><p class="t10sub">The skills with the highest score (skill level × enjoyment). You are good at these and you enjoy them.</p><ol id="top10Val"></ol></div>
+    <div class="t10 potl"><h3>Top 10 potential skills</h3><p class="t10sub">Skills you enjoy (4 or 5) but currently rate 3 or lower for skill level. Developing these could turn them into real strengths.</p><ol id="top10Pot"></ol></div>
+  </div>
 
   <section class="block">
     <h2>3 · My most valuable skills</h2>
@@ -375,8 +460,18 @@
     </details>
   </section>
 
+  <h2 class="sec">5 · Which categories do your skills sit in?</h2>
+  <p class="sec-sub">A category with many valuable skills is a <b>valuable category</b> for you. A category with many potential skills is a <b>potential category</b>, where development could pay off most.</p>
+  <div class="pie-ctl"><span>Count:</span>
+    <span class="seg2" role="group" aria-label="Which skills to count"><button type="button" id="pieAll" class="on">All my strong skills</button><button type="button" id="pieTop">Skills I selected (sections 3 and 4)</button></span>
+    <span id="pieDef"></span></div>
+  <div class="top10">
+    <div class="t10 val"><h3>Valuable skills by category</h3><div id="pieVal"></div></div>
+    <div class="t10 potl"><h3>Potential skills by category</h3><div id="piePot"></div></div>
+  </div>
+
   <section class="block">
-    <h2>5 · Insights</h2>
+    <h2>6 · Insights</h2>
     <p class="sub">Draw out what you have learned from the exercise.</p>
     <div id="insights"></div>
   </section>
@@ -402,12 +497,17 @@ const INSIGHTS=[
   "What are the 3 key things that you will take from this exercise for the \"Skills\" piece of the jigsaw?"
 ];
 const KEY="skillsAudit.v1";
+/* ---- Instruction video ----
+   VIDEO_URL: the video file sitting next to this page (upload Skills-audit-walkthrough.mp4 to the same folder),
+   or a full link: an .mp4 address, or a YouTube / Vimeo link. */
+const VIDEO_URL="Skills-audit-walkthrough.mp4";
+const VIDEO_CHAPTERS=[["Intro",0],["Name & guide",11],["Rating skills",21],["Potential",44],["Not applicable",53.5],["Filter & add",65.5],["Top 10",72.5],["Your lists",84],["Pie charts",96],["Finish",106.5]];
 const $=id=>document.getElementById(id);
 function mk(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
 function escHtml(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 
 /* ---------- state ---------- */
-function blank(){return {person:{name:"",email:""},ratings:{},custom:[],valuable:[],potential:[],insights:{}};}
+function blank(){return {person:{name:"",email:""},ratings:{},custom:[],disabled:[],valuable:[],potential:[],insights:{}};}
 const ok5=v=>Number.isInteger(v)&&v>=1&&v<=5;
 function load(){
   try{
@@ -419,6 +519,7 @@ function load(){
       if(c&&typeof c.id==="string"&&/^c[a-z0-9]+$/.test(c.id)&&typeof c.name==="string"&&c.name.trim()&&!b.custom.some(x=>x.id===c.id))
         b.custom.push({id:c.id,cat:(CATS.includes(c.cat)||c.cat===OTHER)?c.cat:OTHER,name:c.name.trim().slice(0,120)});
     });
+    if(Array.isArray(s.disabled))s.disabled.forEach(c=>{if(typeof c==='string'&&(CATS.includes(c)||c===OTHER)&&!b.disabled.includes(c))b.disabled.push(c);});
     const ids=new Set(SKILLS.map(x=>x.id).concat(b.custom.map(x=>x.id)));
     if(s.ratings&&typeof s.ratings==="object")ids.forEach(id=>{
       const r=Object.prototype.hasOwnProperty.call(s.ratings,id)?s.ratings[id]:null;
@@ -437,7 +538,10 @@ function save(){clearTimeout(saveTimer);const d=$("saveDot");d.style.opacity=".4
   saveTimer=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}d.style.opacity="1";},250);}
 
 /* ---------- helpers ---------- */
-function allSkills(){return SKILLS.concat(state.custom.map(c=>({id:c.id,cat:c.cat,name:c.name,custom:true})));}
+/* everySkill = all skills incl. categories marked "not applicable"; allSkills = only the ones that count in results */
+function everySkill(){return SKILLS.concat(state.custom.map(c=>({id:c.id,cat:c.cat,name:c.name,custom:true})));}
+function isOff(cat){return state.disabled.includes(cat);}
+function allSkills(){return everySkill().filter(s=>!isOff(s.cat));}
 function findSkill(id){return allSkills().find(s=>s.id===id);}
 function getR(id){return state.ratings[id]||{l:null,e:null};}
 function setR(id,k,v){const r=state.ratings[id]||(state.ratings[id]={l:null,e:null});r[k]=v;if(!r.l&&!r.e)delete state.ratings[id];}
@@ -521,9 +625,20 @@ function catMeta(cat){
 function renderRateList(){
   const q=skFilter.value.trim().toLowerCase(),unr=skUnrated.checked,filtering=isFiltering();
   rateList.innerHTML="";
-  const all=allSkills();
+  const all=everySkill();
   let shown=0;
   catsInUse().forEach(cat=>{
+    if(isOff(cat)){
+      if(unr||(q&&!cat.toLowerCase().includes(q)))return;
+      const od=mk("details","cat off");od.open=true;od.dataset.cat=cat;
+      const osm=mk("summary");osm.appendChild(mk("span","cat-name",escHtml(cat)));osm.appendChild(mk("span","cat-meta","Not applicable to me"));
+      const ob=mk("button","na-btn","Include again");ob.type="button";
+      ob.onclick=()=>setCatOff(cat,false);od.appendChild(osm);
+      od.appendChild(mk("div","off-note","You marked this category as not applicable, so there is nothing to rate here. Its skills are left out of your top 10 lists, charts and report."));
+      od.addEventListener("toggle",()=>{od.open=true;});
+      const ow=mk("div","catwrap");ow.appendChild(od);ow.appendChild(ob);
+      rateList.appendChild(ow);shown++;return;
+    }
     const items=all.filter(s=>s.cat===cat).filter(s=>{
       if(unr&&coef(s.id))return false;
       if(q&&!(s.name.toLowerCase().includes(q)||cat.toLowerCase().includes(q)))return false;
@@ -535,22 +650,51 @@ function renderRateList(){
     const sm=mk("summary");
     sm.appendChild(mk("span","cat-name",escHtml(cat)));
     sm.appendChild(mk("span","cat-meta",escHtml(catMeta(cat))));
+    const nb=mk("button","na-btn","Not applicable");nb.type="button";
+    nb.title="I have not used these skills and I am not interested in them. Leave this category out.";
+    nb.onclick=()=>setCatOff(cat,true);
     d.appendChild(sm);
     const body=mk("div","cat-body");
     items.forEach(s=>{body.appendChild(rowEl(s));shown++;});
     d.appendChild(body);
     d.addEventListener("toggle",()=>{if(isFiltering())return;if(d.open)userOpen.add(cat);else userOpen.delete(cat);});
-    rateList.appendChild(d);
+    const w=mk("div","catwrap");w.appendChild(d);w.appendChild(nb);
+    rateList.appendChild(w);
   });
   if(!shown){
     rateList.appendChild(mk("div","r-empty",unr&&!q?"Every skill is fully rated. Nice work.":"No skills match that filter."));
   }
 }
-function paintCats(){rateList.querySelectorAll("details.cat").forEach(d=>{d.querySelector(".cat-meta").textContent=catMeta(d.dataset.cat);});}
+let naUndo=null;
+function showToast(msg,undo){
+  const t=$("naToast");t.innerHTML="";t.appendChild(mk("span","",escHtml(msg)));
+  if(undo){const b=mk("button","","Undo");b.type="button";b.onclick=()=>{undo();t.hidden=true;};t.appendChild(b);}
+  const x=mk("button","","Dismiss");x.type="button";x.onclick=()=>{t.hidden=true;};t.appendChild(x);
+  t.hidden=false;
+}
+function setCatOff(cat,off){
+  if(off){
+    if(isOff(cat))return;
+    const ids=new Set(everySkill().filter(s=>s.cat===cat).map(s=>s.id));
+    const prevV=state.valuable.slice(),prevP=state.potential.slice();
+    const hit=state.valuable.filter(x=>ids.has(x.id)).length+state.potential.filter(x=>ids.has(x.id)).length;
+    state.disabled.push(cat);
+    state.valuable=state.valuable.filter(x=>!ids.has(x.id));state.potential=state.potential.filter(x=>!ids.has(x.id));
+    save();renderAll();
+    showToast("\""+cat+"\" is marked not applicable and is left out of your results."+(hit?" "+hit+" skill"+(hit===1?"":"s")+" from it "+(hit===1?"was":"were")+" removed from your lists.":""),
+      ()=>{state.disabled=state.disabled.filter(c=>c!==cat);state.valuable=prevV;state.potential=prevP;save();renderAll();});
+  }else{
+    state.disabled=state.disabled.filter(c=>c!==cat);
+    $("naToast").hidden=true;
+    save();renderAll();
+  }
+}
+function paintCats(){rateList.querySelectorAll("details.cat:not(.off)").forEach(d=>{d.querySelector(".cat-meta").textContent=catMeta(d.dataset.cat);});}
 function renderCounts(){
   const all=allSkills();let full=0,pot=0,top=0;
   all.forEach(s=>{const c=coef(s.id);if(c){full++;if(c>top)top=c;}if(isPotential(s.id))pot++;});
-  $("rateCount").textContent=full+" / "+all.length+" rated";
+  const nOff=state.disabled.length;
+  $("rateCount").textContent=full+" / "+all.length+" rated"+(nOff?" · "+nOff+" categor"+(nOff===1?"y":"ies")+" not applicable":"");
   $("cPot").textContent=pot;$("cTop").textContent=top||"–";
 }
 function pick(id,k,v,row){
@@ -558,7 +702,7 @@ function pick(id,k,v,row){
   setR(id,k,cur===v?null:v);
   paintRow(row,id);save();afterRate();
 }
-function afterRate(){paintCats();renderCounts();renderProfile();renderSuggest();renderList("valuable");renderList("potential");}
+function afterRate(){paintCats();renderCounts();renderTop10();renderPies();renderSuggest();renderList("valuable");renderList("potential");}
 function removeCustom(id){
   const s=findSkill(id);if(!s)return;
   if(!confirm("Remove \""+s.name+"\" and its ratings?"))return;
@@ -569,6 +713,7 @@ function removeCustom(id){
 function addCustom(){
   const inp=$("newSkill"),name=inp.value.trim(),cat=$("newCat").value;
   if(!name){inp.focus();return;}
+  if(isOff(cat)){alert("You marked \""+cat+"\" as not applicable. Choose \"Include again\" on that category first, or pick another category.");return;}
   if(allSkills().some(s=>s.cat===cat&&s.name.toLowerCase()===name.toLowerCase())){alert("That skill is already in this category.");return;}
   const id="c"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   state.custom.push({id,cat,name:name.slice(0,120)});
@@ -587,7 +732,7 @@ skFilter.oninput=renderRateList;skUnrated.onchange=renderRateList;
 $("expandAll").onclick=()=>{catsInUse().forEach(c=>userOpen.add(c));skFilter.value="";skUnrated.checked=false;renderRateList();};
 $("collapseAll").onclick=()=>{userOpen.clear();skFilter.value="";skUnrated.checked=false;renderRateList();};
 
-/* ---------- section 2: profile ---------- */
+/* ---------- profile data (used by insights) ---------- */
 function meter(avg,max,cls){
   if(avg==null)return '<span class="na">–</span>';
   return '<span class="mt"><b>'+avg.toFixed(1)+'</b><span class="meter '+cls+'"><i style="width:'+Math.round(avg/max*100)+'%"></i></span></span>';
@@ -597,13 +742,101 @@ function profileRows(){
   rows.sort((a,b)=>((b.cAvg==null?-1:b.cAvg)-(a.cAvg==null?-1:a.cAvg))||a.cat.localeCompare(b.cat));
   return rows;
 }
-function renderProfile(){
-  let h='<thead><tr><th>Category</th><th>Skill level (avg)</th><th>Enjoyment (avg)</th><th>Skill coefficient (avg)</th><th>Rated</th></tr></thead><tbody>';
-  profileRows().forEach(r=>{
-    h+='<tr><td class="cn">'+escHtml(r.cat)+'</td><td>'+meter(r.lAvg,5,"l")+'</td><td>'+meter(r.eAvg,5,"e")+'</td><td>'+meter(r.cAvg,25,"c")+'</td><td>'+r.cN+' / '+r.total+'</td></tr>';
-  });
-  $("profile").innerHTML=h+'</tbody>';
+
+/* ---------- section 2: automatic top 10 lists ---------- */
+function topValuable(){
+  return allSkills().filter(s=>coef(s.id)).sort((a,b)=>(coef(b.id)-coef(a.id))||(getR(b.id).e-getR(a.id).e)||a.name.localeCompare(b.name)).slice(0,10);
 }
+function topPotential(){
+  /* enjoyment first (the stronger the pull the better), then the higher current level (closer to proficient), then name */
+  return allSkills().filter(s=>isPotential(s.id)).sort((a,b)=>(getR(b.id).e-getR(a.id).e)||(getR(b.id).l-getR(a.id).l)||a.name.localeCompare(b.name)).slice(0,10);
+}
+function renderTop10(){
+  const fill=(el,arr,kind)=>{
+    const host=$(el);host.innerHTML="";
+    if(!arr.length){
+      host.appendChild(mk("li","empty",kind==="val"?"Rate skills in section 1 (both skill level and enjoyment) and your highest-scoring skills will appear here.":"No potential skills yet. A skill appears here when you rate enjoyment 4 or 5 and skill level 3 or lower."));
+      host.lastChild.style.display="block";return;
+    }
+    arr.forEach((s,i)=>{
+      const x=getR(s.id),c=coef(s.id);
+      const li=mk("li");
+      li.innerHTML='<span class="rk">'+(i+1)+'</span><div><div class="sn">'+escHtml(s.name)+(s.custom?' <i style="font-weight:400;color:var(--muted)">(added)</i>':'')+'</div><div class="sc"><span class="cat">'+escHtml(s.cat)+'</span>Level '+x.l+' · Enjoyment '+x.e+'</div></div>'
+        +(kind==="val"?'<div class="sb"><b>'+c+'</b>score</div><div class="bar2"><i style="width:'+Math.round(c/25*100)+'%"></i></div>'
+                      :'<div class="sb"><b>'+x.e+'</b>enjoyment</div><div class="bar2"><i style="width:'+Math.round(x.e/5*100)+'%"></i></div>');
+      host.appendChild(li);
+    });
+  };
+  fill("top10Val",topValuable(),"val");fill("top10Pot",topPotential(),"pot");
+}
+
+/* ---------- category charts (donuts) ---------- */
+const PIE_COLORS=["#0f7a67","#5a4b9c","#d79a1b","#c26a60","#2f7fb5","#8a6d3b","#c0518f","#4d8f3a"];
+const PIE_MAX=8;
+let pieMode="all";
+function valuableAll(){return allSkills().filter(s=>(coef(s.id)||0)>=16);}
+function pieSets(){
+  if(pieMode==="top"){
+    const pick=l=>l.map(it=>findSkill(it.id)).filter(Boolean);
+    return {val:pick(state.valuable),pot:pick(state.potential)};
+  }
+  return {val:valuableAll(),pot:allSkills().filter(s=>isPotential(s.id))};
+}
+function catSlices(arr){
+  const m={};arr.forEach(s=>{m[s.cat]=(m[s.cat]||0)+1;});
+  let rows=Object.keys(m).map(c=>({name:c,n:m[c]})).sort((a,b)=>(b.n-a.n)||a.name.localeCompare(b.name));
+  if(rows.length>PIE_MAX){
+    const keep=rows.slice(0,PIE_MAX-1),rest=rows.slice(PIE_MAX-1);
+    keep.push({name:"Other ("+rest.length+" categories)",n:rest.reduce((a,r)=>a+r.n,0),other:true});
+    rows=keep;
+  }
+  rows.forEach((r,i)=>{r.color=r.other?"#9aa1ab":PIE_COLORS[i%PIE_COLORS.length];});
+  return rows;
+}
+function donutSVG(rows,total,label){
+  const R=62,C=2*Math.PI*R,gap=rows.length>1?1.5:0;
+  let off=0,out='<svg viewBox="0 0 190 190" role="img" aria-label="'+escHtml(label)+'"><g transform="rotate(-90 95 95)">';
+  rows.forEach((r,i)=>{
+    const len=r.n/total*C;
+    out+='<circle class="sl" data-i="'+i+'" cx="95" cy="95" r="'+R+'" fill="none" stroke="'+r.color+'" stroke-width="34" stroke-dasharray="'+Math.max(len-gap,0.01).toFixed(2)+' '+(C-Math.max(len-gap,0.01)).toFixed(2)+'" stroke-dashoffset="'+(-off).toFixed(2)+'"><title>'+escHtml(r.name)+': '+r.n+' ('+Math.round(r.n/total*100)+'%)</title></circle>';
+    off+=len;
+  });
+  out+='</g><text x="95" y="93" text-anchor="middle" font-size="30" font-weight="700" fill="#1c2230">'+total+'</text><text x="95" y="112" text-anchor="middle" font-size="11" fill="#69707d">skill'+(total===1?"":"s")+'</text></svg>';
+  return out;
+}
+function chartHTML(arr,kind){
+  if(!arr.length)return '<div class="pie-empty">'+(pieMode==="top"?(kind==="val"?"You have not chosen any most valuable skills yet. Add them in section 3 and they will appear here.":"You have not chosen any potential skills yet. Add them in section 4 and they will appear here."):(kind==="val"?"No valuable skills yet. Rate skills in section 1 and they will appear here.":"No potential skills yet. They appear when you rate enjoyment 4–5 and skill level 3 or lower."))+'</div>';
+  const rows=catSlices(arr),total=arr.length;
+  const label=(kind==="val"?"Valuable":"Potential")+" skills by category";
+  let h='<div class="pie-box">'+donutSVG(rows,total,label)+'<ul class="pie-leg">';
+  rows.forEach((r,i)=>{h+='<li data-i="'+i+'"><i style="background:'+r.color+'"></i><span class="ln">'+escHtml(r.name)+'</span><span class="lv">'+r.n+' <small>· '+Math.round(r.n/total*100)+'%</small></span></li>';});
+  h+='</ul></div>';
+  const best=rows.filter(r=>!r.other&&r.n===rows[0].n&&!rows[0].other);
+  if(best.length&&rows[0].n>=2){
+    const names=best.map(r=>r.name).join(" and ");
+    h+='<div class="pie-call '+(kind==="val"?"v":"p")+'"><b>'+(kind==="val"?"Valuable":"Potential")+' category'+(best.length>1?" (tie)":"")+':</b> '+escHtml(names)+', with '+rows[0].n+' of your '+total+' '+(kind==="val"?"valuable":"potential")+' skills ('+Math.round(rows[0].n/total*100)+'%'+(best.length>1?' each':'')+').</div>';
+  }else if(total>=2){
+    h+='<div class="pie-call '+(kind==="val"?"v":"p")+'">Your '+(kind==="val"?"valuable":"potential")+' skills are spread across categories, with no single standout yet.</div>';
+  }
+  return h;
+}
+function renderPies(){
+  const st=pieSets();
+  $("pieVal").innerHTML=chartHTML(st.val,"val");
+  $("piePot").innerHTML=chartHTML(st.pot,"pot");
+  $("pieDef").textContent=pieMode==="top"?"Counting only the skills you chose in sections 3 and 4.":"Counting every skill you rated: valuable = score of 16 or more (level × enjoyment); potential = enjoyment 4–5 with skill level 3 or lower.";
+  $("pieAll").classList.toggle("on",pieMode==="all");$("pieTop").classList.toggle("on",pieMode==="top");
+  ["pieVal","piePot"].forEach(id=>{
+    const host=$(id),svg=host.querySelector("svg");if(!svg)return;
+    host.querySelectorAll(".pie-leg li").forEach(li=>{
+      const on=()=>{svg.classList.add("hl");const c=svg.querySelector('circle[data-i="'+li.dataset.i+'"]');if(c)c.classList.add("hot");};
+      const off=()=>{svg.classList.remove("hl");svg.querySelectorAll("circle.hot").forEach(c=>c.classList.remove("hot"));};
+      li.addEventListener("mouseenter",on);li.addEventListener("mouseleave",off);
+    });
+  });
+}
+$("pieAll").onclick=()=>{pieMode="all";renderPies();};
+$("pieTop").onclick=()=>{pieMode="top";renderPies();};
 
 /* ---------- sections 3 & 4: shortlists ---------- */
 const KINDS={
@@ -663,6 +896,7 @@ function field(label,value,onInput){
   w.appendChild(ta);return w;
 }
 function renderList(kind){
+  renderPies();
   const K=KINDS[kind],list=K.list(),isVal=kind==="valuable";
   const el=$(K.listEl);el.innerHTML="";
   if(!list.length){el.appendChild(mk("div","r-empty",K.empty));return;}
@@ -702,7 +936,7 @@ function renderList(kind){
   });
 }
 
-/* ---------- section 5: insights ---------- */
+/* ---------- section 6: insights ---------- */
 const insEl=$("insights");
 function buildInsights(){
   insEl.innerHTML="";
@@ -747,6 +981,7 @@ function buildReport(){
   // A. all skills with ratings
   h+=`<h2><span class="n">A.</span> Rate your skills</h2>
     <p class="rpt-note">Skill level: 1 = no skill, 5 = expert. Enjoyment: 1 = not at all, 5 = I really love using this skill. Coefficient = skill level × enjoyment (maximum 25).</p>`;
+  if(state.disabled.length)h+=`<p class="rpt-note"><b>Marked not applicable (left out of all results):</b> ${state.disabled.map(escHtml).join("; ")}.</p>`;
   catsInUse().forEach(cat=>{
     const items=all.filter(s=>s.cat===cat);if(!items.length)return;
     h+=`<div class="cl-blk"><h3>${escHtml(cat)}</h3><table class="sk"><tr><th>Skill</th><th class="num">Skill level<br>1–5</th><th class="num">Enjoyment<br>1–5</th><th class="num">Coefficient</th></tr>`;
@@ -757,16 +992,20 @@ function buildReport(){
     h+=`</table></div>`;
   });
 
-  // B. profile by category
-  h+=`<h2><span class="n">B.</span> Skills profile by category</h2>
-    <p class="rpt-note">Categories are ordered by highest average coefficient. Averages count only the skills you have rated.</p>
-    <table class="sk"><tr><th>Category</th><th class="num">Skill level<br>(avg)</th><th class="num">Enjoyment<br>(avg)</th><th class="num">Coefficient<br>(avg)</th><th class="num">Rated</th></tr>`;
-  profileRows().forEach(p=>{
-    h+=`<tr><td class="skn">${escHtml(p.cat)}</td><td class="num">${p.lAvg==null?"–":p.lAvg.toFixed(1)}</td><td class="num">${p.eAvg==null?"–":p.eAvg.toFixed(1)}</td><td class="num coefv">${p.cAvg==null?"–":p.cAvg.toFixed(1)}</td><td class="num">${p.cN} / ${p.total}</td></tr>`;
-  });
-  h+=`</table>`;
+  // C. top 10 lists (automatic)
+  h+=`<h2><span class="n">B.</span> Top 10 skills</h2>`;
+  const t10=(title,note,arr,kind)=>{
+    let t=`<h3 style="font-family:var(--sans);font-size:10.5pt;margin:10px 0 2px">${title}</h3><p class="rpt-note">${note}</p>`;
+    if(!arr.length)return t+`<p class="rpt-note">None yet.</p>`;
+    t+=`<table class="sk"><tr><th style="width:34px">Rank</th><th>Skill</th><th style="width:30%">Category</th><th class="num">Skill level</th><th class="num">Enjoyment</th>${kind==="val"?'<th class="num">Score</th>':""}</tr>`;
+    arr.forEach((s,i)=>{const x=getR(s.id);
+      t+=`<tr><td class="num">${i+1}</td><td class="skn">${escHtml(s.name)}${s.custom?" <i>(added)</i>":""}</td><td class="pre">${escHtml(s.cat)}</td><td class="num">${x.l}</td><td class="num">${x.e}</td>${kind==="val"?`<td class="num coefv">${coef(s.id)}</td>`:""}</tr>`;});
+    return t+`</table>`;
+  };
+  h+=t10("Top 10 most valuable skills","Highest score (skill level × enjoyment).",topValuable(),"val");
+  h+=t10("Top 10 potential skills","Enjoyment 4–5 with skill level 3 or lower, ordered by enjoyment.",topPotential(),"pot");
 
-  // C. most valuable skills
+  // D. most valuable skills
   h+=`<h2><span class="n">C.</span> My most valuable skills</h2>`;
   if(!state.valuable.length)h+=`<p class="rpt-note">No skills listed.</p>`;
   else{
@@ -790,8 +1029,24 @@ function buildReport(){
     h+=`</table>`;
   }
 
+  // C (cont.). category distribution
+  {
+    const ps=pieSets();
+    const catTbl=(title,arr,kind)=>{
+      let t=`<h3 style="font-family:var(--sans);font-size:10.5pt;margin:10px 0 2px">${title}</h3>`;
+      if(!arr.length)return t+`<p class="rpt-note">None yet.</p>`;
+      const rows=catSlices(arr),total=arr.length;
+      t+=`<table class="sk"><tr><th>Category</th><th class="num">Skills</th><th class="num">Share</th><th style="width:40%">&nbsp;</th></tr>`;
+      rows.forEach(r=>{t+=`<tr><td class="skn">${escHtml(r.name)}</td><td class="num">${r.n}</td><td class="num">${Math.round(r.n/total*100)}%</td><td><span style="display:block;height:10px;width:${Math.round(r.n/rows[0].n*100)}%;background:${r.color}"></span></td></tr>`;});
+      return t+`</table>`;
+    };
+    h+=`<h2><span class="n">E.</span> Which categories my skills sit in</h2><p class="rpt-note">${pieMode==="top"?"Counting only the skills I chose in sections 3 and 4.":"Valuable = score of 16 or more. Potential = enjoyment 4–5 with skill level 3 or lower."} A category with many valuable skills is a valuable category; one with many potential skills is a potential category.</p>`;
+    h+=catTbl("Valuable skills by category",ps.val,"val")+catTbl("Potential skills by category",ps.pot,"pot");
+  }
+
+
   // E. insights
-  h+=`<h2><span class="n">E.</span> Insights</h2>`;
+  h+=`<h2><span class="n">F.</span> Insights</h2>`;
   INSIGHTS.forEach((q,i)=>{
     const a=(state.insights["q"+i]||"").trim();
     h+=`<div class="qa"><p class="q">${i+1}. ${escHtml(q)}</p><p class="a${a?"":" empty"}">${a?escHtml(a):"(not answered)"}</p></div>`;
@@ -809,9 +1064,42 @@ $("printBtn").onclick=()=>{buildReport();document.title=reportFilename();window.
 window.addEventListener("beforeprint",()=>{buildReport();document.title=reportFilename();});
 window.addEventListener("afterprint",()=>{document.title=BASE_TITLE;});
 
+/* ---------- instruction video ---------- */
+(function(){
+  const modal=$("vModal"),stage=$("vStage"),chap=$("vChap");let lastFocus=null,vid=null;
+  function embedUrl(u){
+    let m=u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([\w-]{6,})/);
+    if(m)return "https://www.youtube-nocookie.com/embed/"+m[1]+"?rel=0";
+    m=u.match(/vimeo\.com\/(?:video\/)?(\d+)/);if(m)return "https://player.vimeo.com/video/"+m[1];
+    return null;
+  }
+  function open(){
+    lastFocus=document.activeElement;stage.innerHTML="";chap.innerHTML="";vid=null;
+    const emb=embedUrl(VIDEO_URL);
+    if(emb){
+      const f=document.createElement("iframe");f.src=emb;f.title="How to complete your Skills Audit";f.allow="accelerometer; autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;stage.appendChild(f);
+    }else{
+      const v=document.createElement("video");v.controls=true;v.preload="metadata";v.playsInline=true;v.setAttribute("aria-label","Skills audit walkthrough");
+      v.src=VIDEO_URL;stage.appendChild(v);vid=v;
+      v.addEventListener("error",()=>{stage.innerHTML='<div class="vmsg"><b>The video could not be loaded.</b><br>Check your internet connection and try again. If the problem continues, please let your coach know.</div>';chap.innerHTML="";vid=null;});
+      VIDEO_CHAPTERS.forEach(([n,t])=>{const b=document.createElement("button");b.type="button";b.textContent=n;b.onclick=()=>{v.currentTime=t;v.play();};chap.appendChild(b);});
+      v.play().catch(()=>{});
+    }
+    modal.hidden=false;document.body.style.overflow="hidden";$("vClose").focus();
+  }
+  function close(){
+    if(modal.hidden)return;
+    if(vid)vid.pause();stage.innerHTML="";chap.innerHTML="";vid=null;modal.hidden=true;document.body.style.overflow="";
+    if(lastFocus&&lastFocus.focus)lastFocus.focus();
+  }
+  $("vidOpen").onclick=open;$("vClose").onclick=close;
+  modal.addEventListener("click",e=>{if(e.target===modal)close();});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")close();});
+})();
+
 /* ---------- init ---------- */
 function renderAll(){
-  syncIdentity();buildCatSelect();renderRateList();renderCounts();renderProfile();
+  syncIdentity();buildCatSelect();renderRateList();renderCounts();renderTop10();renderPies();
   renderList("valuable");renderList("potential");renderSuggest();buildInsights();
 }
 document.getElementById("logoImg").src=LOGO;
