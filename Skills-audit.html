@@ -335,6 +335,12 @@
     #report table.sk td.pre{white-space:pre-wrap;font-size:9pt;color:#39414f}
     #report table.sk td.hi{color:#0f7a67;font-weight:700}
     #report table.sk td.coefv{font-weight:700}
+    #report .pie-rpt{break-inside:avoid;margin-bottom:6px}
+    #report .pie-rpt-box{display:flex;align-items:center;gap:18px}
+    #report .pie-rpt-box svg{width:150px;height:150px;flex:none}
+    #report .pie-rpt-box table{flex:1;margin:0}
+    #report .sw{display:inline-block;width:11px;height:11px;border-radius:2px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    #report svg circle{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     #report table.sk td.dim{color:#9aa1ab}
     #report .cl-blk h3{margin-top:10px}
   }
@@ -1033,12 +1039,12 @@ function buildReport(){
   {
     const ps=pieSets();
     const catTbl=(title,arr,kind)=>{
-      let t=`<h3 style="font-family:var(--sans);font-size:10.5pt;margin:10px 0 2px">${title}</h3>`;
-      if(!arr.length)return t+`<p class="rpt-note">None yet.</p>`;
+      let t=`<div class="pie-rpt"><h3 style="font-family:var(--sans);font-size:10.5pt;margin:10px 0 4px">${title}</h3>`;
+      if(!arr.length)return t+`<p class="rpt-note">None yet.</p></div>`;
       const rows=catSlices(arr),total=arr.length;
-      t+=`<table class="sk"><tr><th>Category</th><th class="num">Skills</th><th class="num">Share</th><th style="width:40%">&nbsp;</th></tr>`;
-      rows.forEach(r=>{t+=`<tr><td class="skn">${escHtml(r.name)}</td><td class="num">${r.n}</td><td class="num">${Math.round(r.n/total*100)}%</td><td><span style="display:block;height:10px;width:${Math.round(r.n/rows[0].n*100)}%;background:${r.color}"></span></td></tr>`;});
-      return t+`</table>`;
+      t+=`<div class="pie-rpt-box">${donutSVG(rows,total,title)}<table class="sk pie-leg-t">`;
+      rows.forEach(r=>{t+=`<tr><td style="width:16px"><span class="sw" style="background:${r.color}"></span></td><td class="skn">${escHtml(r.name)}</td><td class="num">${r.n}</td><td class="num">${Math.round(r.n/total*100)}%</td></tr>`;});
+      return t+`</table></div></div>`;
     };
     h+=`<h2><span class="n">E.</span> Which categories my skills sit in</h2><p class="rpt-note">${pieMode==="top"?"Counting only the skills I chose in sections 3 and 4.":"Valuable = score of 16 or more. Potential = enjoyment 4–5 with skill level 3 or lower."} A category with many valuable skills is a valuable category; one with many potential skills is a potential category.</p>`;
     h+=catTbl("Valuable skills by category",ps.val,"val")+catTbl("Potential skills by category",ps.pot,"pot");
