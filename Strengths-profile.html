@@ -65,6 +65,9 @@
   .srow .s-name{font-weight:600;font-size:14.5px}
   .srow .s-name .n{color:var(--accent);font-variant-numeric:tabular-nums;margin-right:7px;font-size:12.5px}
   .srow .s-def{font-size:12.5px;color:#4a515e;margin-top:3px}
+  .srow .s-def .stem{color:var(--accent);font-weight:600}
+  .framing{background:var(--accent-soft);border:1px solid #d9d3ee;border-radius:var(--radius);padding:11px 14px;margin:0 0 12px;font-size:13.5px;line-height:1.55}
+  .framing b{color:var(--accent)}
   .srow.rated-5{border-left:3px solid var(--energize)}
   .srow.rated-3{border-left:3px solid var(--neutral)}
   .srow.rated-1{border-left:3px solid var(--drain)}
@@ -237,11 +240,11 @@
     <div class="guide-body">
       <p class="quote">"Underlying qualities that energize us, contribute to our personal growth and lead to peak performance." — Brewerton &amp; Brook, 2006</p>
       <p>Our area of greatest potential and growth actually lies within our areas of strength. <b>Objective:</b> understand your key strengths, understand what leaves you dissatisfied and disengaged, and gain insight on how to better leverage your strengths.</p>
-      <p>Read each of the 24 strengths and rate it by how much using it <b>energizes</b> you:</p>
+      <p>Read each of the 24 activities. Each starts with <b>"When I'm…"</b>. Rate how much doing it <b>energizes or drains</b> you. This is <b>not</b> about how good you are at it:</p>
       <div class="scale-row">
-        <span class="scale-pill e"><b>5 · Energizes</b> — highly energized, motivated and satisfied</span>
+        <span class="scale-pill e"><b>5 · Energizes me</b> — highly energized, motivated and satisfied</span>
         <span class="scale-pill n"><b>3 · Neutral</b> — neither energized nor drained</span>
-        <span class="scale-pill d"><b>1 · Drains</b> — drained, weakened and dissatisfied</span>
+        <span class="scale-pill d"><b>1 · Drains me</b> — drained, weakened and dissatisfied</span>
       </div>
     </div>
   </details>
@@ -253,7 +256,8 @@
   </div>
 
   <h2 class="sec">1 · Rate your 24 strengths</h2>
-  <p class="sec-sub">How energized do you feel when using each one?</p>
+  <p class="sec-sub">For each activity, how much energy does it give you or take from you?</p>
+  <div class="framing"><b>This is not about how good you are at it.</b> Ask yourself: <i>when I am doing this, does it give me energy, take energy away, or leave me neutral?</i> You can be very good at something that drains you, and you can love something you are still learning.</div>
   <div class="bar"><span class="chip" id="rateCount">0 / 24 rated</span>
     <span class="chip">Energizes <b id="cE">0</b></span>
     <span class="chip">Neutral <b id="cN">0</b></span>
@@ -394,6 +398,33 @@ const INSIGHTS=[
   "How can you ensure that your weakeners don't derail your career reinvention?",
   "What are the 3 key things you will take from this exercise?"
 ];
+const ACT={
+"collaboration": "working cooperatively with others to overcome conflict and move towards a common goal",
+"compassion": "showing deep, genuine concern for other people's well-being and welfare",
+"developing-others": "helping other people learn and grow so they can reach their goals and potential",
+"empathy": "putting myself in other people's shoes and seeing things from their perspective",
+"leading": "taking responsibility for influencing and motivating others towards their team's goals",
+"persuasiveness": "winning others' agreement and support for a position or outcome",
+"relationship-building": "building networks of contacts and acting as a link between people",
+"decisiveness": "making quick, clear decisions even when information is limited",
+"efficiency": "working in a well-ordered, methodical way to achieve planned outcomes",
+"flexibility": "adapting to unfamiliar or changing situations",
+"initiative": "taking independent action to make things happen",
+"results-focus": "staying focused on results and driving tasks and projects to completion",
+"self-improvement": "learning from people and resources to develop myself",
+"common-sense": "making practical judgments based on experience",
+"creativity": "coming up with new ideas and original solutions",
+"critical-thinking": "breaking problems down systematically and evaluating them objectively",
+"detail-orientation": "paying close attention to detail to produce high-quality work, even under pressure",
+"strategic-mindedness": "looking to the future and taking a strategic view of challenges",
+"courage": "taking on challenges and risks by standing up for what I believe",
+"emotional-control": "noticing my emotional triggers and staying calm and productive",
+"enthusiasm": "communicating goals and ideas I feel strongly about, with passion and energy",
+"optimism": "staying positive about the future and my ability to influence it",
+"resilience": "dealing with setbacks and working through difficult challenges",
+"self-confidence": "backing myself and my abilities to accomplish tasks and goals"
+};
+STRENGTHS.forEach(x=>{x.act=ACT[x.id];});
 const byId=id=>STRENGTHS.find(s=>s.id===id);
 const KEY="discoverStrengths.v1";
 
@@ -431,7 +462,7 @@ pEmail.oninput=()=>{state.person.email=pEmail.value;save();};
 /* segmented 1/3/5 selector */
 function seg(current,onPick){
   const el=document.createElement("div");el.className="seg";
-  [["1","Drains"],["3","Neutral"],["5","Energizes"]].forEach(([v,lbl])=>{
+  [["1","Drains me"],["3","Neutral"],["5","Energizes me"]].forEach(([v,lbl])=>{
     const b=document.createElement("button");b.dataset.v=v;
     b.innerHTML=`${lbl} <span class="num">${v}</span>`;
     if(current===+v)b.classList.add("on");
@@ -461,7 +492,7 @@ function renderRateList(){
     const row=document.createElement("div");
     row.className="srow"+(rv?(" rated-"+rv):"");
     const main=document.createElement("div");main.className="s-main";
-    main.innerHTML=`<div class="s-name"><span class="n">${s.num}</span>${s.name}</div><div class="s-def">${s.def}</div>`;
+    main.innerHTML=`<div class="s-name"><span class="n">${s.num}</span>${s.name}</div><div class="s-def"><span class="stem">When I'm…</span> ${s.act}</div>`;
     const control=seg(rv,(v)=>{state.ratings[s.id]=v;save();renderRateList();renderProfile();renderCounts();renderSuggest();});
     row.appendChild(main);row.appendChild(control);
     rateList.appendChild(row);
@@ -665,12 +696,12 @@ function buildReport(){
 
   // section 1: rate your 24 strengths (all strengths + selection)
   h+=`<h2><span class="n">A.</span> Rate your 24 strengths</h2>
-    <p class="rpt-note">How energized do you feel when using each one?</p>
-    <table class="rate-tbl"><tr><th style="width:26px">#</th><th style="width:21%">Strength</th><th>Description</th><th class="rh">Drains<br>1</th><th class="rh">Neutral<br>3</th><th class="rh">Energizes<br>5</th></tr>`;
+    <p class="rpt-note">Not about how good you are at it: when I am doing each activity, how much energy does it give me or take from me?</p>
+    <table class="rate-tbl"><tr><th style="width:26px">#</th><th style="width:21%">Strength</th><th>When I'm…</th><th class="rh">Drains me<br>1</th><th class="rh">Neutral<br>3</th><th class="rh">Energizes me<br>5</th></tr>`;
   STRENGTHS.forEach(s=>{
     const v=state.ratings[s.id];
     const mark=(n,c)=>`<td class="c rk${v===n?" "+c:""}">${v===n?"●":""}</td>`;
-    h+=`<tr><td class="c">${s.num}</td><td class="sn">${s.name}</td><td class="sd">${escHtml(s.def)}</td>${mark(1,"d1")}${mark(3,"n3")}${mark(5,"e5")}</tr>`;
+    h+=`<tr><td class="c">${s.num}</td><td class="sn">${s.name}</td><td class="sd">${escHtml(s.act)}</td>${mark(1,"d1")}${mark(3,"n3")}${mark(5,"e5")}</tr>`;
   });
   h+=`</table>
     <p class="rpt-note">Rated ${tot} of 24 · Energizes ${e} · Neutral ${n} · Drains ${d}</p>`;
@@ -694,10 +725,10 @@ function buildReport(){
       g.members.forEach(s=>{
         const v=state.ratings[s.id];
         const cls=v===5?"c e5":v===1?"c d1":"c";
-        rows+=`<tr><td class="sn">${s.name}</td><td class="sd">${escHtml(s.def)}</td><td class="${cls}">${v===5?"▲ 5":v===1?"▼ 1":v===3?"– 3":"–"}</td></tr>`;
+        rows+=`<tr><td class="sn">${s.name}</td><td class="sd">${escHtml(s.act)}</td><td class="${cls}">${v===5?"▲ 5":v===1?"▼ 1":v===3?"– 3":"–"}</td></tr>`;
       });
       h+=`<div class="cl-blk"><h3>${g.name}${t.sig?` <span class="sig">· ${SIGTXT[t.sig]}</span>`:""} — <span style="font-weight:400;color:#666">${escHtml(g.desc)}</span></h3>
-        <table><tr><th style="width:24%">Strength</th><th>Description</th><th style="width:70px">Energy</th></tr>${rows}
+        <table><tr><th style="width:24%">Strength</th><th>When I'm…</th><th style="width:70px">Energy</th></tr>${rows}
         <tr class="avg"><td colspan="2">Energizers / drainers${t.rated?` (of ${t.rated} rated)`:""}</td><td class="c">${t.e} / ${t.d}</td></tr></table></div>`;
     });
     h+=`<h3>Role reference — ${VIEWS[view].label}</h3><table class="rr"><tr><th>${view==="area"?"Capability area":"Style"}</th><th>Example roles</th></tr>`+
