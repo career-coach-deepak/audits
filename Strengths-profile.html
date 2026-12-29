@@ -55,6 +55,10 @@
   h2.sec{font-family:var(--serif);font-weight:600;font-size:21px;margin:26px 0 3px}
   p.sec-sub{color:var(--muted);font-size:13px;margin:0 0 6px}
   .bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 14px}
+  .bar.sticky{position:sticky;top:0;z-index:20;background:rgba(236,238,241,.97);padding:8px 0;margin:0 0 8px;border-bottom:1px solid var(--line);backdrop-filter:blur(3px)}
+  .bar .remind{flex-basis:100%;font-size:12.5px;color:var(--accent);font-weight:600}
+  .nudge{background:#fbf3e4;border:1px solid #ecd9ae;color:#6b4f12;border-radius:var(--radius);padding:9px 13px;margin:0 0 12px;font-size:13px;line-height:1.5}
+  @media print{.bar.sticky{position:static}}
   .chip{font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted)}
   .chip b{color:var(--ink)}
 
@@ -258,10 +262,11 @@
   <h2 class="sec">1 · Rate your 24 strengths</h2>
   <p class="sec-sub">For each activity, how much energy does it give you or take from you?</p>
   <div class="framing"><b>This is not about how good you are at it.</b> Ask yourself: <i>when I am doing this, does it give me energy, take energy away, or leave me neutral?</i> You can be very good at something that drains you, and you can love something you are still learning.</div>
-  <div class="bar"><span class="chip" id="rateCount">0 / 24 rated</span>
+  <div class="bar sticky"><span class="remind">Not "am I good at it?" — when I'm doing this, does it energize me or drain me?</span><span class="chip" id="rateCount">0 / 24 rated</span>
     <span class="chip">Energizes <b id="cE">0</b></span>
     <span class="chip">Neutral <b id="cN">0</b></span>
     <span class="chip">Drains <b id="cD">0</b></span></div>
+  <div class="nudge" id="nudge" hidden></div>
   <div id="rateList"></div>
 
   <h2 class="sec">2 · Your strengths profile</h2>
@@ -502,6 +507,8 @@ function renderCounts(){
   let e=0,n=0,d=0,tot=0;
   STRENGTHS.forEach(s=>{const v=state.ratings[s.id];if(v){tot++;if(v===5)e++;else if(v===3)n++;else d++;}});
   document.getElementById("rateCount").textContent=tot+" / 24 rated";
+  const nd=document.getElementById("nudge");
+  if(e>12){nd.hidden=false;nd.textContent="You have marked "+e+" of 24 as energizing. Pause and ask: which of these energize me the most, and which do I mainly value or feel I should enjoy? Moving some to Neutral will make your profile more useful.";}else nd.hidden=true;
   document.getElementById("cE").textContent=e;document.getElementById("cN").textContent=n;document.getElementById("cD").textContent=d;
 }
 
