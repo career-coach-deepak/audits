@@ -102,10 +102,7 @@
   .cluster .csum b{color:var(--energize)}
 
 
-  /* view tabs, charts, role reference */
-  .vtabs{display:flex;gap:6px;margin:4px 0 8px;flex-wrap:wrap}
-  .vtabs button{font:inherit;font-size:13.5px;font-weight:600;padding:8px 14px;border:1px solid var(--line-strong);background:#fff;color:var(--muted);border-radius:999px;cursor:pointer}
-  .vtabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  /* charts and read-out */
   .vintro{font-size:13px;color:#4a515e;margin:0 0 12px;line-height:1.5}
   .readout{background:var(--accent-soft);border:1px solid #d9d3ee;border-radius:var(--radius);padding:12px 15px;margin:0 0 14px;font-size:13.5px;line-height:1.55}
   .readout b{color:var(--accent)}
@@ -123,15 +120,6 @@
   .sig.s-weak{background:var(--drain-soft);color:var(--drain)}
   .cluster .roles{font-size:12px;color:#4a515e;margin-top:8px;padding-top:8px;border-top:1px solid #eef0f2}
   .cluster .roles b{color:var(--accent)}
-  details.rolref{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-top:14px;padding:0 15px}
-  details.rolref summary{cursor:pointer;font-weight:600;padding:12px 0;font-size:14px}
-  details.rolref table{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:12px}
-  details.rolref td,details.rolref th{border-top:1px solid #eef0f2;padding:6px 8px;vertical-align:top;text-align:left}
-  details.rolref th{font-size:11.5px;color:var(--muted)}
-  details.rolref td.ra{font-weight:600;width:23%}
-  details.rolref li{margin:0 0 3px}
-  details.rolref ul{margin:0;padding-left:16px}
-  details.rolref .rnote{font-size:12px;color:var(--muted);margin:0 0 12px}
 
   /* reflect */
   section.block{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-top:20px;padding:18px}
@@ -269,15 +257,10 @@
   <div id="rateList"></div>
 
   <h2 class="sec">2 · Your energy profile</h2>
-  <p class="sec-sub">Your ratings grouped two ways. Switch the tab to look at the same activities through a different lens. This builds as you rate above.</p>
-  <div class="vtabs" role="tablist" aria-label="Profile view">
-    <button type="button" role="tab" id="tabStyle" data-view="style">Contribution style</button>
-    <button type="button" role="tab" id="tabArea" data-view="area">Career capability areas</button>
-  </div>
+  <p class="sec-sub">Your ratings grouped into five contribution styles. This builds as you rate above.</p>
   <p class="vintro" id="viewIntro"></p>
   <div id="readout"></div>
   <div class="profile-grid" id="profile"></div>
-  <div id="roleRef"></div>
 
   <section class="block">
     <h2>3 · Reflect on what energizes you most</h2>
@@ -375,26 +358,9 @@ const VIEWS={
         roles:["Product or design role","Start-up generalist","Change agent","Learning or content designer"]},
       {id:"stabiliser",name:"Stabiliser",desc:"Keeps things steady, organised and the team energised under pressure.",ids:["planning", "improving-a-process", "tight-deadlines", "calming-tension", "bouncing-back", "lifting-the-mood"],
         roles:["Operations or delivery manager","Crisis or incident lead","Frontline service lead","Team anchor in change"]}
-    ]},
-  area:{
-    label:"Career capability areas",
-    intro:"Six areas of professional value, each linked to families of roles. Use the role reference below the cards to discuss where your energizers and drainers point.",
-    groups:[
-      {id:"lead",name:"Leading & Influencing",desc:"Setting direction, winning support and taking decisions.",ids:["taking-charge", "winning-support", "making-the-call", "standing-my-ground"],
-        roles:[["General or business manager","Owns a team, a unit or a P&L and sets direction"],["Sales or business-development manager","Wins clients, deals and partnerships"],["Entrepreneur or founder","Builds a venture and carries the risk"],["Team or programme lead","Guides a group towards shared goals"],["Public affairs or advocacy","Influences stakeholders, funders or policy"]]},
-      {id:"collab",name:"Collaborating & Caring",desc:"Working with people, supporting them and helping them grow.",ids:["teamwork", "being-there", "helping-others-grow", "meeting-people"],
-        roles:[["Coach, mentor or trainer","Develops people's skills and confidence"],["HR or talent partner","Hiring, engagement and employee support"],["Customer success or account manager","Builds long-term client relationships"],["Teacher or facilitator","Helps groups learn and work together"],["Counsellor or social worker","Supports people through difficulty"],["Partnerships or community manager","Connects organisations and people"]]},
-      {id:"analyse",name:"Analysing & Advising",desc:"Thinking critically, seeing the big picture and giving sound advice.",ids:["digging-into-data", "researching", "advising", "big-picture"],
-        roles:[["Management consultant","Diagnoses problems and recommends solutions"],["Business or data analyst","Turns information into insight for decisions"],["Strategy manager","Shapes long-term direction and priorities"],["Researcher","Investigates questions in depth"],["Financial or investment analyst","Evaluates risk, return and value"],["Policy adviser","Weighs options and advises decision-makers"]]},
-      {id:"innovate",name:"Innovating & Adapting",desc:"Creating new ideas, acting on them and adjusting as things change.",ids:["brainstorming", "starting-fresh", "changing-course", "learning-the-new"],
-        roles:[["Product manager","Finds what to build and guides it to market"],["UX or service designer","Designs experiences around people's needs"],["Start-up generalist","Wears many hats in a fast-changing business"],["Change or transformation manager","Leads people through new ways of working"],["Innovation or R&D lead","Explores and tests new approaches"]]},
-      {id:"deliver",name:"Delivering & Organising",desc:"Planning, organising and getting reliable results.",ids:["planning", "checking-details", "seeing-it-through", "improving-a-process"],
-        roles:[["Project or programme manager","Plans and delivers work on time and to scope"],["Operations manager","Keeps processes running smoothly"],["Quality or compliance manager","Ensures standards and rules are met"],["Supply-chain or logistics planner","Coordinates flow of goods and information"],["Process-improvement specialist","Removes waste and raises efficiency"],["Finance controller","Keeps numbers accurate and controlled"]]},
-      {id:"steady",name:"Staying Energised & Steady",desc:"Handling pressure, tension and setbacks while keeping people's spirits up. Matters in every role, most of all in demanding ones.",ids:["tight-deadlines", "calming-tension", "bouncing-back", "lifting-the-mood"],
-        roles:[["Crisis or incident manager","Stays calm and decisive when things go wrong"],["Turnaround or transformation lead","Keeps energy up through difficult change"],["Frontline client-service lead","Handles demanding people with composure"],["Emergency or healthcare professional","Works under sustained pressure"],["Motivational trainer or speaker","Lifts the energy of groups"]]}
     ]}
 };
-const VIEW_ORDER=["style","area"];
+const VIEW_ORDER=["style"];
 VIEW_ORDER.forEach(v=>VIEWS[v].groups.forEach(g=>{g.members=g.ids.map(byIdLate);g.roles=g.roles.map(r=>Array.isArray(r)?r:[r,""]);}));
 function byIdLate(id){return STRENGTHS.find(s=>s.id===id);}
 const INSIGHTS=[
@@ -409,7 +375,7 @@ const KEY="discoverEnergy.v2";
 
 function blank(){
   const r={};STRENGTHS.forEach(s=>r[s.id]=null);
-  return {person:{name:"",email:""}, ratings:r, strengths:[], weakeners:[], insights:{}, view:"style"};
+  return {person:{name:"",email:""}, ratings:r, strengths:[], weakeners:[], insights:{}};
 }
 function load(){
   try{
@@ -421,7 +387,6 @@ function load(){
     b.strengths=clean(s.strengths,"develop");
     b.weakeners=clean(s.weakeners,"reduce");
     b.insights=s.insights||{};
-    b.view=(s.view==="area")?"area":"style";
     return b;
   }catch(e){return blank();}
 }
@@ -527,17 +492,8 @@ function readoutHtml(view){
   if(r.low.length)h+=`<div class="rr">▼ <b>Most drainers in:</b> ${r.low.map(x=>`<b>${x.g.name}</b> (${x.t.d} of ${x.t.tot} drain)`).join(" and ")}. Plan a partner or a development step here.</div>`;
   return h+"</div>";
 }
-function roleRefHtml(view){
-  const g=VIEWS[view].groups;
-  const rows=g.map(x=>`<tr><td class="ra">${x.name}</td><td><ul>${x.roles.map(q=>`<li><b>${q[0]}</b>${q[1]?" — "+q[1]:""}</li>`).join("")}</ul></td></tr>`).join("");
-  return `<details class="rolref" open><summary>Role reference — example roles for each ${view==="area"?"capability area":"style"}</summary>
-    <p class="rnote">These are examples to start a conversation, not a fixed list. Many roles draw on more than one area.</p>
-    <table><tr><th>${view==="area"?"Capability area":"Style"}</th><th>Example roles</th></tr>${rows}</table></details>`;
-}
 function renderProfile(){
-  const view=state.view;
-  document.getElementById("tabStyle").setAttribute("aria-selected",view==="style");
-  document.getElementById("tabArea").setAttribute("aria-selected",view==="area");
+  const view="style";
   document.getElementById("viewIntro").textContent=VIEWS[view].intro;
   document.getElementById("readout").innerHTML=readoutHtml(view)+barsHtml(view);
   profileEl.innerHTML="";
@@ -555,9 +511,7 @@ function renderProfile(){
       <div class="roles"><b>Example roles:</b> ${g.roles.slice(0,4).map(q=>q[0]).join(" · ")}</div>`;
     profileEl.appendChild(card);
   });
-  document.getElementById("roleRef").innerHTML=roleRefHtml(view);
 }
-document.querySelectorAll(".vtabs button").forEach(b=>b.addEventListener("click",()=>{state.view=b.dataset.view;save();renderProfile();}));
 
 /* sections 3 & 4: reflections */
 function renderReflect(kind){
@@ -689,9 +643,9 @@ function buildReport(){
 
   // profile: both lenses
   h+=`<h2><span class="n">B.</span> Energy profile</h2>
-    <p class="rpt-note">The same 24 ratings seen through two lenses. ▲ Energizes · – Neutral · ▼ Drains.</p>`;
-  [state.view,state.view==="style"?"area":"style"].forEach((view,vi)=>{
-    h+=`<h3 style="font-size:12pt;margin:14px 0 4px">${vi+1}. ${VIEWS[view].label}</h3><p class="rpt-note">${escHtml(VIEWS[view].intro)}</p>`;
+    <p class="rpt-note">Your 24 ratings grouped by contribution style. ▲ Energizes · – Neutral · ▼ Drains.</p>`;
+  ["style"].forEach((view)=>{
+    h+=`<h3 style="font-size:12pt;margin:14px 0 4px">${VIEWS[view].label}</h3><p class="rpt-note">${escHtml(VIEWS[view].intro)}</p>`;
     h+=barsHtml(view).replace('class="gbars"','class="gbars-rpt"').replace(/<div class="gleg">.*?<\/div>/,"");
     const r=readoutParts(view);
     if(r){
@@ -710,10 +664,9 @@ function buildReport(){
       });
       h+=`<div class="cl-blk"><h3>${g.name}${t.sig?` <span class="sig">· ${SIGTXT[t.sig]}</span>`:""} — <span style="font-weight:400;color:#666">${escHtml(g.desc)}</span></h3>
         <table><tr><th style="width:24%">Activity</th><th>When I'm…</th><th style="width:70px">Energy</th></tr>${rows}
-        <tr class="avg"><td colspan="2">Energizers / drainers${t.rated?` (of ${t.rated} rated)`:""}</td><td class="c">${t.e} / ${t.d}</td></tr></table></div>`;
+        <tr class="avg"><td colspan="2">Energizers / drainers${t.rated?` (of ${t.rated} rated)`:""}</td><td class="c">${t.e} / ${t.d}</td></tr></table>
+        <p class="rolesline"><b>Example roles:</b> ${g.roles.map(q=>q[0]).join(" · ")}</p></div>`;
     });
-    h+=`<h3>Role reference — ${VIEWS[view].label}</h3><table class="rr"><tr><th>${view==="area"?"Capability area":"Style"}</th><th>Example roles</th></tr>`+
-      VIEWS[view].groups.map(x=>`<tr><td class="ra">${x.name}</td><td>${x.roles.map(q=>`<b>${q[0]}</b>${q[1]?" — "+escHtml(q[1]):""}`).join("<br>")}</td></tr>`).join("")+`</table>`;
   });
 
   // reflect strengths
