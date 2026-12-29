@@ -94,6 +94,38 @@
   .cluster .csum{font-size:11.5px;color:var(--muted);margin-top:9px;padding-top:9px;border-top:1px solid #eef0f2}
   .cluster .csum b{color:var(--energize)}
 
+
+  /* view tabs, charts, role reference */
+  .vtabs{display:flex;gap:6px;margin:4px 0 8px;flex-wrap:wrap}
+  .vtabs button{font:inherit;font-size:13.5px;font-weight:600;padding:8px 14px;border:1px solid var(--line-strong);background:#fff;color:var(--muted);border-radius:999px;cursor:pointer}
+  .vtabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .vintro{font-size:13px;color:#4a515e;margin:0 0 12px;line-height:1.5}
+  .readout{background:var(--accent-soft);border:1px solid #d9d3ee;border-radius:var(--radius);padding:12px 15px;margin:0 0 14px;font-size:13.5px;line-height:1.55}
+  .readout b{color:var(--accent)}
+  .readout .rr{margin:3px 0}
+  .gbars{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px 15px;margin:0 0 14px}
+  .gbar{display:grid;grid-template-columns:minmax(120px,190px) 1fr auto;gap:10px;align-items:center;padding:4px 0;font-size:13px}
+  .gbar .gn{font-weight:600}
+  .gbar svg{width:100%;height:12px;display:block}
+  .gbar .gc{font-size:11.5px;color:var(--muted);white-space:nowrap}
+  .gleg{font-size:11.5px;color:var(--muted);margin-top:6px}
+  .gleg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 4px 0 10px;vertical-align:baseline}
+  .sig{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+  .sig.s-str{background:var(--energize-soft);color:var(--energize)}
+  .sig.s-mix{background:var(--neutral-soft);color:#5c6471}
+  .sig.s-weak{background:var(--drain-soft);color:var(--drain)}
+  .cluster .roles{font-size:12px;color:#4a515e;margin-top:8px;padding-top:8px;border-top:1px solid #eef0f2}
+  .cluster .roles b{color:var(--accent)}
+  details.rolref{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-top:14px;padding:0 15px}
+  details.rolref summary{cursor:pointer;font-weight:600;padding:12px 0;font-size:14px}
+  details.rolref table{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:12px}
+  details.rolref td,details.rolref th{border-top:1px solid #eef0f2;padding:6px 8px;vertical-align:top;text-align:left}
+  details.rolref th{font-size:11.5px;color:var(--muted)}
+  details.rolref td.ra{font-weight:600;width:23%}
+  details.rolref li{margin:0 0 3px}
+  details.rolref ul{margin:0;padding-left:16px}
+  details.rolref .rnote{font-size:12px;color:var(--muted);margin:0 0 12px}
+
   /* reflect */
   section.block{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-top:20px;padding:18px}
   section.block h2{font-family:var(--serif);font-weight:600;font-size:20px;margin:0 0 3px}
@@ -163,6 +195,12 @@
     #report td.sd{font-size:9pt;color:#39414f}
     #report td.c{text-align:center;width:46px;font-weight:700}
     #report td.c.e5{color:#0f7a67}#report td.c.d1{color:#b5564e}
+    #report .gbar{display:grid;grid-template-columns:150px 1fr 125px;gap:8px;align-items:center;padding:2px 0;font-family:var(--sans);font-size:9pt;break-inside:avoid}
+    #report .gbar svg{width:100%;height:10px}
+    #report .readout{font-family:var(--sans);font-size:9.5pt;border:1px solid #cfd3da;padding:6px 10px;margin:6px 0}
+    #report .sig{font-family:var(--sans);font-size:8pt;font-weight:700;margin-left:6px}
+    #report .rolesline{font-family:var(--sans);font-size:9pt;color:#39414f;margin:4px 0 0}
+    #report table.rr td.ra{width:24%;font-weight:600}
     #report .cl-blk{break-inside:avoid;margin-bottom:8px}
     #report tr.avg td{font-weight:700;background:#efecf6;border-top:2px solid #b7add6}
     #report .qa{break-inside:avoid;margin:8px 0}
@@ -223,8 +261,15 @@
   <div id="rateList"></div>
 
   <h2 class="sec">2 · Your strengths profile</h2>
-  <p class="sec-sub">Your ratings grouped into four families. This builds as you rate above.</p>
+  <p class="sec-sub">Your ratings grouped two ways. Switch the tab to look at the same strengths through a different lens. This builds as you rate above.</p>
+  <div class="vtabs" role="tablist" aria-label="Profile view">
+    <button type="button" role="tab" id="tabStyle" data-view="style">Contribution style</button>
+    <button type="button" role="tab" id="tabArea" data-view="area">Career capability areas</button>
+  </div>
+  <p class="vintro" id="viewIntro"></p>
+  <div id="readout"></div>
   <div class="profile-grid" id="profile"></div>
+  <div id="roleRef"></div>
 
   <section class="block">
     <h2>3 · Reflect on your strengths</h2>
@@ -305,12 +350,43 @@ const STRENGTHS=[
   ["self-confidence",24,"Self-confidence","You have a strong belief in yourself and your abilities to accomplish tasks and goals.",["emotional"]]
 ].map(([id,num,name,def,clusters])=>({id,num,name,def,clusters}));
 
-const CLUSTERS=[
-  ["emotional","Emotional","How you make sense of and use emotions in the way you perform."],
-  ["relational","Relational","Establishing and maintaining productive relationships for personal satisfaction and achieving work goals."],
-  ["thinking","Thinking","Areas in which you apply intellect and how you gather and use information to make decisions."],
-  ["execution","Execution","Delivering results, including what is delivered and how it is delivered."]
-];
+const VIEWS={
+  style:{
+    label:"Contribution style",
+    intro:"Five ways people typically contribute in a team. Most people lean on two or three. Strengtheners show where you naturally add value; weakeners show where you may want a partner or a development plan.",
+    groups:[
+      {id:"driver",name:"Driver",desc:"Takes charge, makes calls and moves things forward.",ids:["leading","persuasiveness","decisiveness","courage","results-focus","self-confidence"],
+        roles:["Manager or team lead","Entrepreneur or founder","Sales or business-development leader","Negotiator"]},
+      {id:"connector",name:"Connector",desc:"Builds trust, brings people together and grows others.",ids:["collaboration","relationship-building","empathy","compassion","developing-others"],
+        roles:["Coach or mentor","HR or talent partner","Customer success","Community or partnership builder"]},
+      {id:"thinker",name:"Thinker",desc:"Makes sense of complexity and advises with sound judgement.",ids:["critical-thinking","strategic-mindedness","common-sense","detail-orientation"],
+        roles:["Analyst or researcher","Consultant or adviser","Strategist","Quality or audit specialist"]},
+      {id:"innovator",name:"Innovator",desc:"Brings new ideas, adapts quickly and keeps learning.",ids:["creativity","flexibility","initiative","self-improvement"],
+        roles:["Product or design role","Start-up generalist","Change agent","Learning or content designer"]},
+      {id:"stabiliser",name:"Stabiliser",desc:"Keeps things steady, organised and the team energised under pressure.",ids:["resilience","emotional-control","optimism","enthusiasm","efficiency"],
+        roles:["Operations or delivery manager","Crisis or incident lead","Frontline service lead","Team anchor in change"]}
+    ]},
+  area:{
+    label:"Career capability areas",
+    intro:"Six areas of professional value, each linked to families of roles. Use the role reference below the cards to discuss where your strengtheners and weakeners point.",
+    groups:[
+      {id:"lead",name:"Leading & Influencing",desc:"Setting direction, winning support and taking decisions.",ids:["leading","persuasiveness","decisiveness","courage","self-confidence"],
+        roles:[["General or business manager","Owns a team, a unit or a P&L and sets direction"],["Sales or business-development manager","Wins clients, deals and partnerships"],["Entrepreneur or founder","Builds a venture and carries the risk"],["Team or programme lead","Guides a group towards shared goals"],["Public affairs or advocacy","Influences stakeholders, funders or policy"]]},
+      {id:"collab",name:"Collaborating & Caring",desc:"Working with people, supporting them and helping them grow.",ids:["collaboration","relationship-building","empathy","compassion","developing-others"],
+        roles:[["Coach, mentor or trainer","Develops people's skills and confidence"],["HR or talent partner","Hiring, engagement and employee support"],["Customer success or account manager","Builds long-term client relationships"],["Teacher or facilitator","Helps groups learn and work together"],["Counsellor or social worker","Supports people through difficulty"],["Partnerships or community manager","Connects organisations and people"]]},
+      {id:"analyse",name:"Analysing & Advising",desc:"Thinking critically, seeing the big picture and giving sound advice.",ids:["critical-thinking","strategic-mindedness","common-sense"],
+        roles:[["Management consultant","Diagnoses problems and recommends solutions"],["Business or data analyst","Turns information into insight for decisions"],["Strategy manager","Shapes long-term direction and priorities"],["Researcher","Investigates questions in depth"],["Financial or investment analyst","Evaluates risk, return and value"],["Policy adviser","Weighs options and advises decision-makers"]]},
+      {id:"innovate",name:"Innovating & Adapting",desc:"Creating new ideas, acting on them and adjusting as things change.",ids:["creativity","flexibility","initiative","self-improvement"],
+        roles:[["Product manager","Finds what to build and guides it to market"],["UX or service designer","Designs experiences around people's needs"],["Start-up generalist","Wears many hats in a fast-changing business"],["Change or transformation manager","Leads people through new ways of working"],["Innovation or R&D lead","Explores and tests new approaches"]]},
+      {id:"deliver",name:"Delivering & Organising",desc:"Planning, organising and getting reliable results.",ids:["efficiency","results-focus","detail-orientation"],
+        roles:[["Project or programme manager","Plans and delivers work on time and to scope"],["Operations manager","Keeps processes running smoothly"],["Quality or compliance manager","Ensures standards and rules are met"],["Supply-chain or logistics planner","Coordinates flow of goods and information"],["Process-improvement specialist","Removes waste and raises efficiency"],["Finance controller","Keeps numbers accurate and controlled"]]},
+      {id:"steady",name:"Staying Energised & Steady",desc:"Holding up under pressure and keeping spirits high. These are enablers that matter in every role, most of all in demanding ones.",ids:["resilience","emotional-control","optimism","enthusiasm"],
+        roles:[["Crisis or incident manager","Stays calm and decisive when things go wrong"],["Turnaround or transformation lead","Keeps energy up through difficult change"],["Frontline client-service lead","Handles demanding people with composure"],["Emergency or healthcare professional","Works under sustained pressure"],["Motivational trainer or speaker","Lifts the energy of groups"]]}
+    ]}
+};
+const VIEW_ORDER=["style","area"];
+VIEW_ORDER.forEach(v=>VIEWS[v].groups.forEach(g=>{g.members=g.ids.map(byIdLate);g.roles=g.roles.map(r=>Array.isArray(r)?r:[r,""]);}));
+function byIdLate(id){return STRENGTHS.find(s=>s.id===id);}
 const INSIGHTS=[
   "What were your key learnings from this exercise?",
   "How can you ensure that your strengths don't go into overdrive?",
@@ -323,7 +399,7 @@ const KEY="discoverStrengths.v1";
 
 function blank(){
   const r={};STRENGTHS.forEach(s=>r[s.id]=null);
-  return {person:{name:"",email:""}, ratings:r, strengths:[], weakeners:[], insights:{}};
+  return {person:{name:"",email:""}, ratings:r, strengths:[], weakeners:[], insights:{}, view:"style"};
 }
 function load(){
   try{
@@ -335,6 +411,7 @@ function load(){
     b.strengths=clean(s.strengths,"develop");
     b.weakeners=clean(s.weakeners,"reduce");
     b.insights=s.insights||{};
+    b.view=(s.view==="area")?"area":"style";
     return b;
   }catch(e){return blank();}
 }
@@ -397,28 +474,78 @@ function renderCounts(){
   document.getElementById("cE").textContent=e;document.getElementById("cN").textContent=n;document.getElementById("cD").textContent=d;
 }
 
-/* section 2: profile */
+/* section 2: profile (two lenses) */
 const profileEl=document.getElementById("profile");
+function tally(g){
+  let e=0,n=0,d=0;
+  g.members.forEach(m=>{const v=state.ratings[m.id];if(v===5)e++;else if(v===3)n++;else if(v===1)d++;});
+  const rated=e+n+d,tot=g.members.length;
+  const net=rated?(e-d)/rated:null;
+  const sig=rated<Math.ceil(tot/2)?null:(net>=0.34?"s-str":net<=-0.34?"s-weak":"s-mix");
+  return {e,n,d,rated,tot,net,sig};
+}
+const SIGTXT={"s-str":"Strengthener","s-mix":"Mixed","s-weak":"Weakener"};
+function sigHtml(t){return t.sig?`<span class="sig ${t.sig}">${SIGTXT[t.sig]}</span>`:"";}
+function barSVG(t){
+  const w=200,u=w/t.tot;let x=0,r="";
+  [[t.e,"#0f7a67"],[t.n,"#c3c8d1"],[t.d,"#b5564e"]].forEach(([c,col])=>{if(c){r+=`<rect x="${x}" y="0" width="${c*u}" height="10" fill="${col}"/>`;x+=c*u;}});
+  return `<svg viewBox="0 0 ${w} 10" preserveAspectRatio="none" role="img" aria-label="${t.e} energize, ${t.n} neutral, ${t.d} drain"><rect width="${w}" height="10" fill="#eef0f3"/>${r}</svg>`;
+}
+function barsHtml(view){
+  const rows=VIEWS[view].groups.map(g=>{const t=tally(g);
+    return `<div class="gbar"><span class="gn">${g.name}${sigHtml(t)}</span>${barSVG(t)}<span class="gc">${t.e} ▲ · ${t.n} – · ${t.d} ▼ of ${t.tot}</span></div>`;}).join("");
+  return `<div class="gbars">${rows}<div class="gleg"><i style="background:#0f7a67"></i>Energizes (▲)<i style="background:#c3c8d1"></i>Neutral (–)<i style="background:#b5564e"></i>Drains (▼)<i style="background:#eef0f3"></i>Not rated</div></div>`;
+}
+function readoutParts(view){
+  const gs=VIEWS[view].groups.map(g=>({g,t:tally(g)})).filter(x=>x.t.sig);
+  const ratedAll=STRENGTHS.filter(x=>state.ratings[x.id]).length;
+  if(ratedAll<12||gs.length<2)return null;
+  const best=Math.max(...gs.map(x=>x.t.net)),worst=Math.min(...gs.map(x=>x.t.net));
+  const top=gs.filter(x=>x.t.net===best).sort((a,b)=>b.t.e-a.t.e).slice(0,2);
+  const low=best>worst?gs.filter(x=>x.t.net===worst).sort((a,b)=>b.t.d-a.t.d).slice(0,2):[];
+  return {top,low};
+}
+function readoutHtml(view){
+  const r=readoutParts(view);
+  if(!r)return `<div class="readout">Rate at least 12 of the 24 strengths to see where your strengtheners and weakeners concentrate.</div>`;
+  const nm=a=>a.map(x=>`<b>${x.g.name}</b> (${x.t.e} of ${x.t.tot} energize)`).join(" and ");
+  let h=`<div class="readout"><div class="rr">▲ <b>Strongest direction${r.top.length>1?"s":""}:</b> ${nm(r.top)}.</div>`;
+  const roles=[].concat(...r.top.map(x=>x.g.roles.slice(0,3).map(q=>q[0]))).slice(0,6);
+  h+=`<div class="rr">Roles to explore: ${roles.join(", ")}.</div>`;
+  if(r.low.length)h+=`<div class="rr">▼ <b>Most weakeners in:</b> ${r.low.map(x=>`<b>${x.g.name}</b> (${x.t.d} of ${x.t.tot} drain)`).join(" and ")}. Plan a partner or a development step here.</div>`;
+  return h+"</div>";
+}
+function roleRefHtml(view){
+  const g=VIEWS[view].groups;
+  const rows=g.map(x=>`<tr><td class="ra">${x.name}</td><td><ul>${x.roles.map(q=>`<li><b>${q[0]}</b>${q[1]?" — "+q[1]:""}</li>`).join("")}</ul></td></tr>`).join("");
+  return `<details class="rolref" open><summary>Role reference — example roles for each ${view==="area"?"capability area":"style"}</summary>
+    <p class="rnote">These are examples to start a conversation, not a fixed list. Many roles draw on more than one area.</p>
+    <table><tr><th>${view==="area"?"Capability area":"Style"}</th><th>Example roles</th></tr>${rows}</table></details>`;
+}
 function renderProfile(){
+  const view=state.view;
+  document.getElementById("tabStyle").setAttribute("aria-selected",view==="style");
+  document.getElementById("tabArea").setAttribute("aria-selected",view==="area");
+  document.getElementById("viewIntro").textContent=VIEWS[view].intro;
+  document.getElementById("readout").innerHTML=readoutHtml(view)+barsHtml(view);
   profileEl.innerHTML="";
-  CLUSTERS.forEach(([cid,cname,cdesc])=>{
-    const members=STRENGTHS.filter(s=>s.clusters.includes(cid));
+  VIEWS[view].groups.forEach(g=>{
+    const t=tally(g);
     const card=document.createElement("div");card.className="cluster";
-    let rows="";let energ=0,sum=0,cnt=0;
-    members.forEach(s=>{
+    let rows="";
+    g.members.forEach(s=>{
       const v=state.ratings[s.id];
-      if(v===5)energ++;
-      if(v){sum+=v;cnt++;}
       const cls=v===5?"b5":v===3?"b3":v===1?"b1":"b0";
-      const also=s.clusters.length>1?' <span style="color:#b6bcc6;font-size:11px">(shared)</span>':"";
-      rows+=`<div class="citem"><span class="nm">${s.name}${also}</span><span class="badge ${cls}">${v||"–"}</span></div>`;
+      rows+=`<div class="citem"><span class="nm">${s.name}</span><span class="badge ${cls}">${v||"–"}</span></div>`;
     });
-    const avg=cnt?(sum/cnt).toFixed(1):"–";
-    card.innerHTML=`<h3>${cname}</h3><p class="cdesc">${cdesc}</p>${rows}
-      <div class="csum">Average energy <b>${avg}</b>${cnt?` · ${cnt}/${members.length} rated`:""} · <b>${energ}</b> energizer${energ===1?"":"s"}</div>`;
+    card.innerHTML=`<h3>${g.name}${sigHtml(t)}</h3><p class="cdesc">${g.desc}</p>${rows}
+      <div class="csum"><b>${t.e}</b> energizer${t.e===1?"":"s"} · ${t.d} drainer${t.d===1?"":"s"}${t.rated?` · ${t.rated}/${t.tot} rated`:""}</div>
+      <div class="roles"><b>Example roles:</b> ${g.roles.slice(0,4).map(q=>q[0]).join(" · ")}</div>`;
     profileEl.appendChild(card);
   });
+  document.getElementById("roleRef").innerHTML=roleRefHtml(view);
 }
+document.querySelectorAll(".vtabs button").forEach(b=>b.addEventListener("click",()=>{state.view=b.dataset.view;save();renderProfile();}));
 
 /* sections 3 & 4: reflections */
 function renderReflect(kind){
@@ -548,21 +675,33 @@ function buildReport(){
   h+=`</table>
     <p class="rpt-note">Rated ${tot} of 24 · Energizes ${e} · Neutral ${n} · Drains ${d}</p>`;
 
-  // profile by cluster
-  h+=`<h2><span class="n">B.</span> Strengths profile</h2>`;
-  CLUSTERS.forEach(([cid,cname,cdesc])=>{
-    const members=STRENGTHS.filter(s=>s.clusters.includes(cid));
-    let rows="";let sum=0,cnt=0;
-    members.forEach(s=>{
-      const v=state.ratings[s.id];
-      if(v){sum+=v;cnt++;}
-      const cls=v===5?"c e5":v===1?"c d1":"c";
-      rows+=`<tr><td class="sn">${s.name}</td><td class="sd">${escHtml(s.def)}</td><td class="${cls}">${v||"–"}</td></tr>`;
+  // profile: both lenses
+  h+=`<h2><span class="n">B.</span> Strengths profile</h2>
+    <p class="rpt-note">The same 24 ratings seen through two lenses. ▲ Energizes · – Neutral · ▼ Drains.</p>`;
+  [state.view,state.view==="style"?"area":"style"].forEach((view,vi)=>{
+    h+=`<h3 style="font-size:12pt;margin:14px 0 4px">${vi+1}. ${VIEWS[view].label}</h3><p class="rpt-note">${escHtml(VIEWS[view].intro)}</p>`;
+    h+=barsHtml(view).replace('class="gbars"','class="gbars-rpt"').replace(/<div class="gleg">.*?<\/div>/,"");
+    const r=readoutParts(view);
+    if(r){
+      const nm=a=>a.map(x=>`<b>${x.g.name}</b> (${x.t.e} of ${x.t.tot} energize)`).join(" and ");
+      h+=`<div class="readout"><div>▲ <b>Strongest direction${r.top.length>1?"s":""}:</b> ${nm(r.top)}.</div>`;
+      if(r.low.length)h+=`<div>▼ <b>Most weakeners in:</b> ${r.low.map(x=>`<b>${x.g.name}</b> (${x.t.d} of ${x.t.tot} drain)`).join(" and ")}.</div>`;
+      h+=`</div>`;
+    }
+    VIEWS[view].groups.forEach(g=>{
+      const t=tally(g);
+      let rows="";
+      g.members.forEach(s=>{
+        const v=state.ratings[s.id];
+        const cls=v===5?"c e5":v===1?"c d1":"c";
+        rows+=`<tr><td class="sn">${s.name}</td><td class="sd">${escHtml(s.def)}</td><td class="${cls}">${v===5?"▲ 5":v===1?"▼ 1":v===3?"– 3":"–"}</td></tr>`;
+      });
+      h+=`<div class="cl-blk"><h3>${g.name}${t.sig?` <span class="sig">· ${SIGTXT[t.sig]}</span>`:""} — <span style="font-weight:400;color:#666">${escHtml(g.desc)}</span></h3>
+        <table><tr><th style="width:24%">Strength</th><th>Description</th><th style="width:70px">Energy</th></tr>${rows}
+        <tr class="avg"><td colspan="2">Energizers / drainers${t.rated?` (of ${t.rated} rated)`:""}</td><td class="c">${t.e} / ${t.d}</td></tr></table></div>`;
     });
-    const avg=cnt?(sum/cnt).toFixed(1):"–";
-    rows+=`<tr class="avg"><td colspan="2">Average energy${cnt?` (of ${cnt} rated)`:""}</td><td class="c">${avg}</td></tr>`;
-    h+=`<div class="cl-blk"><h3>${cname} — <span style="font-weight:400;color:#666">${escHtml(cdesc)}</span></h3>
-      <table><tr><th style="width:24%">Strength</th><th>Description</th><th style="width:70px">Energy</th></tr>${rows}</table></div>`;
+    h+=`<h3>Role reference — ${VIEWS[view].label}</h3><table class="rr"><tr><th>${view==="area"?"Capability area":"Style"}</th><th>Example roles</th></tr>`+
+      VIEWS[view].groups.map(x=>`<tr><td class="ra">${x.name}</td><td>${x.roles.map(q=>`<b>${q[0]}</b>${q[1]?" — "+escHtml(q[1]):""}`).join("<br>")}</td></tr>`).join("")+`</table>`;
   });
 
   // reflect strengths
