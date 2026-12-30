@@ -314,6 +314,25 @@
     #report table.el-tbl td.ed{width:34%}
     #report table.el-tbl td.er{width:28%}
   }
+  .vidbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:linear-gradient(90deg,var(--accent-soft),#fff);border:1px solid #d9d2ee;border-radius:12px;padding:10px 14px;margin:0 0 12px}
+  .vidbar .vt{flex:1;min-width:200px;font-size:13.5px;line-height:1.4;color:#2b2650}.vidbar .vt b{display:block;font-size:14.5px}
+  .vidbtn{font:inherit;font-size:13.5px;font-weight:600;padding:9px 16px;border:none;border-radius:99px;background:var(--accent);color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+  .vidbtn:hover{filter:brightness(1.1)}
+  .vidbtn i{display:inline-block;width:0;height:0;border-left:10px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent}
+  .vmodal{position:fixed;inset:0;z-index:1000;background:rgba(15,17,24,.72);display:flex;align-items:center;justify-content:center;padding:18px}
+  .vmodal[hidden]{display:none}
+  .vbox{background:#14161d;border-radius:14px;max-width:960px;width:100%;max-height:100%;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .vhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;color:#fff;font-size:14px;font-weight:600}
+  .vclose{font:inherit;font-size:20px;line-height:1;background:transparent;border:none;color:#fff;cursor:pointer;padding:4px 10px;border-radius:8px}
+  .vclose:hover{background:rgba(255,255,255,.15)}
+  .vbox video{display:block;width:100%;max-height:68vh;background:#000}
+  .vbox iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+  .vchap{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 14px}
+  .vchap button{font:inherit;font-size:12px;padding:4px 11px;border:1px solid #3a3f4d;border-radius:99px;background:#1e212b;color:#dfe3ec;cursor:pointer}
+  .vchap button:hover{background:#2c3040}
+  .vmsg{padding:22px 18px;color:#e6e8ee;font-size:14px;line-height:1.55}
+  .vmsg a{color:#c9bff0}
+  @media print{.vidbar,.vmodal{display:none!important}}
 </style>
 </head>
 <body>
@@ -336,6 +355,18 @@
       <button class="btn danger" id="resetBtn">Reset</button>
     </div>
   </header>
+
+  <div class="vidbar">
+    <div class="vt"><b>New here? Watch the 2-minute guide</b>A short walkthrough of how to complete this exercise, step by step.</div>
+    <button type="button" class="vidbtn" id="vidOpen"><i></i> Watch the guide</button>
+  </div>
+  <div class="vmodal" id="vModal" role="dialog" aria-modal="true" aria-labelledby="vTitle" hidden>
+    <div class="vbox">
+      <div class="vhead"><span id="vTitle">How to complete "Future career vision"</span><button type="button" class="vclose" id="vClose" aria-label="Close video">&times;</button></div>
+      <div id="vStage"></div>
+      <div class="vchap" id="vChap"></div>
+    </div>
+  </div>
 
   <details class="guide">
     <summary>What a career vision is &amp; how to use this tool</summary>
@@ -847,6 +878,43 @@ window.addEventListener("afterprint",()=>{document.title=BASE_TITLE;});
 
 /* ---------- init ---------- */
 function renderAll(){syncIdentity();buildCatSelect();renderList();renderCounts();renderTop();renderStatement();renderGap();renderGlance();renderResults();}
+/* ---- Instruction video ----
+   VIDEO_URL: the video file sitting next to this page, or a full link (.mp4 address, YouTube or Vimeo). */
+const VIDEO_URL="Career-vision-walkthrough.mp4";
+const VIDEO_CHAPTERS=[["Intro",0],["Name & guide",12.8],["Sort the elements",22],["Add your reasons",41.3],["Add your own",50.1],["Top 5",56.5],["Your sentence",63.3],["Gap check",73.2],["What your answers suggest",83.7],["Finish",106.3]];
+/* ---------- instruction video ---------- */
+(function(){
+  const $=id=>document.getElementById(id);const modal=$("vModal"),stage=$("vStage"),chap=$("vChap");let lastFocus=null,vid=null;
+  function embedUrl(u){
+    let m=u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([\w-]{6,})/);
+    if(m)return "https://www.youtube-nocookie.com/embed/"+m[1]+"?rel=0";
+    m=u.match(/vimeo\.com\/(?:video\/)?(\d+)/);if(m)return "https://player.vimeo.com/video/"+m[1];
+    return null;
+  }
+  function open(){
+    lastFocus=document.activeElement;stage.innerHTML="";chap.innerHTML="";vid=null;
+    const emb=embedUrl(VIDEO_URL);
+    if(emb){
+      const f=document.createElement("iframe");f.src=emb;f.title="How to complete Future career vision";f.allow="accelerometer; autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;stage.appendChild(f);
+    }else{
+      const v=document.createElement("video");v.controls=true;v.preload="metadata";v.playsInline=true;v.setAttribute("aria-label","Future career vision walkthrough");
+      v.src=VIDEO_URL;stage.appendChild(v);vid=v;
+      v.addEventListener("error",()=>{stage.innerHTML='<div class="vmsg"><b>The video could not be loaded.</b><br>Check your internet connection and try again. If the problem continues, please let your coach know.</div>';chap.innerHTML="";vid=null;});
+      VIDEO_CHAPTERS.forEach(([n,t])=>{const b=document.createElement("button");b.type="button";b.textContent=n;b.onclick=()=>{v.currentTime=t;v.play();};chap.appendChild(b);});
+      v.play().catch(()=>{});
+    }
+    modal.hidden=false;document.body.style.overflow="hidden";$("vClose").focus();
+  }
+  function close(){
+    if(modal.hidden)return;
+    if(vid)vid.pause();stage.innerHTML="";chap.innerHTML="";vid=null;modal.hidden=true;document.body.style.overflow="";
+    if(lastFocus&&lastFocus.focus)lastFocus.focus();
+  }
+  $("vidOpen").onclick=open;$("vClose").onclick=close;
+  modal.addEventListener("click",e=>{if(e.target===modal)close();});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")close();});
+})();
+
 renderAll();
 </script>
 </body>
